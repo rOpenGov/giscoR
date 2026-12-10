@@ -30,7 +30,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Eurostat (\href{https://ror.org/033d3q980}{ROR}) [copyright holder]
+  \item Eurostat (ROR: 033d3q980, \verb{https://ror.org/033d3q980}) [copyright holder]
   \item EuroGeographics [copyright holder]
 }
 
