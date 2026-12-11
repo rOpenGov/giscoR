@@ -168,8 +168,8 @@ invisible(gisco_get_countries(
   year = 2024, ext = "geojson",
   cache_dir = tmp, verbose = TRUE
 ))
-#> ℹ Cache directory is /tmp/Rtmpcndy1L/testexample/countries.
-#> ✔ File already cached: /tmp/Rtmpcndy1L/testexample/countries/CNTR_RG_60M_2024_4326.geojson.
+#> ℹ Cache directory is /tmp/RtmpHWwFoJ/testexample/countries.
+#> ✔ File already cached: /tmp/RtmpHWwFoJ/testexample/countries/CNTR_RG_60M_2024_4326.geojson.
 
 # The message shows that the file is already cached.
 # }
