@@ -65,6 +65,8 @@
 ^\.gitattributes$
 ^vignettes/apis\.qmd\.orig$
 ^AGENTS\.md$
+^[.]agents($|/)
+^skills-lock[.]json$
 ^revdep/
 ^pkgdown/
 ^data-raw/
