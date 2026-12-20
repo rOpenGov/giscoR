@@ -7,14 +7,14 @@
 \title{Cached GISCO database}
 \format{
 A \link[tibble:tbl_df]{tibble} with
-11,173 rows.
+12,543 rows.
 }
 \source{
 GISCO geodata distribution \code{datasets.json}.
 }
 \description{
 Database with the list of files in the GISCO geodata distribution as of
-2026-10-29.
+2026-12-19.
 }
 \details{
 Package functions use this database to find the URLs for GISCO files.

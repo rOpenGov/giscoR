@@ -25,7 +25,7 @@
       Warning:
       Could not retrieve the latest database from <https://gisco-services.ec.europa.eu/distribution/v2/>.
       i Try again later with `giscoR::gisco_get_cached_db()` and `update_cache` = TRUE.
-      i Using cached `giscoR::gisco_db` information as of "2026-10-29". It may be outdated.
+      i Using cached `giscoR::gisco_db` information as of "2026-12-19". It may be outdated.
 
 # Cached database refreshes from the remote metadata
 
@@ -84,5 +84,5 @@
       sort(unique(new_db$year))
     Output
        [1] 2001 2003 2004 2006 2008 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019
-      [16] 2020 2021 2022 2023 2024 2025
+      [16] 2020 2021 2022 2023 2024 2025 2027
 

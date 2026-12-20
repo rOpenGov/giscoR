@@ -1,3 +1,7 @@
+# giscoR (development version)
+
+- `gisco_db` includes GISCO catalog metadata as of December 19, 2026, including the 2027 country and NUTS datasets.
+
 # giscoR 1.3.1
 
 - **giscoR** now requires **R** ≥ 4.2.
