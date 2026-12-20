@@ -103,9 +103,8 @@ gisco_id_api_census_grid(
 
 - year:
 
-  A character string or numeric value with the dataset year, see [GISCO
-  ID service API](https://gisco-services.ec.europa.eu/id/api-docs/) for
-  details.
+  A character string or numeric value with the dataset year. See
+  **Supported dataset years** for the values accepted by each endpoint.
 
 - epsg:
 
@@ -174,6 +173,23 @@ The available endpoints are:
 
 - `gisco_id_api_census_grid()`: Return the ID and, optionally, geometry
   for census grid cells at specified coordinates.
+
+## Supported dataset years
+
+The GISCO ID service reported these years when the documentation was
+last updated. Available years may change as GISCO updates the service.
+
+- `gisco_id_api_nuts()`: 2024, 2021, 2016, 2013, 2010 and 2006.
+
+- `gisco_id_api_lau()`: 2011 to 2024, inclusive.
+
+- `gisco_id_api_country()`: 2024, 2020, 2016, 2013, 2010 and 2006.
+
+- `gisco_id_api_river_basin()`: 2019 to 2024, inclusive.
+
+- `gisco_id_api_biogeo_region()`: 2016.
+
+- `gisco_id_api_census_grid()`: 2021.
 
 ## See also
 

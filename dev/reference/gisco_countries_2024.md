@@ -6,12 +6,16 @@ level.
 ## Format
 
 An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
-`MULTIPOLYGON` geometries, resolution: 1:20 million and
-[EPSG:4326](https://epsg.io/4326). It has 263 rows and 12 variables:
+`MULTIPOLYGON` geometries at 1:20 million scale in
+[EPSG:4326](https://epsg.io/4326). It has 263 rows and 14 variables:
 
 - `CNTR_ID`:
 
   Country ID from Eurostat.
+
+- `COUNTRY_URI`:
+
+  GISCO country URI identifier.
 
 - `CNTR_NAME`:
 
@@ -36,6 +40,10 @@ An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
 - `CAPT`:
 
   Capital city.
+
+- `STAT_CODE`:
+
+  GISCO statistical status code.
 
 - `EU_STAT`:
 

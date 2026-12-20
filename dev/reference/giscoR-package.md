@@ -31,6 +31,7 @@ Authors:
 
 Other contributors:
 
-- Eurostat ([ROR](https://ror.org/033d3q980)) \[copyright holder\]
+- Eurostat (ROR: 033d3q980, `https://ror.org/033d3q980`) \[copyright
+  holder\]
 
 - EuroGeographics \[copyright holder\]

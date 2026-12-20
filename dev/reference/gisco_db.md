@@ -1,12 +1,12 @@
 # Cached GISCO database
 
 Database with the list of files in the GISCO geodata distribution as of
-2026-10-29.
+2026-12-19.
 
 ## Format
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-with 11,173 rows.
+with 12,543 rows.
 
 ## Source
 
@@ -14,12 +14,11 @@ GISCO geodata distribution `datasets.json`.
 
 ## Details
 
-This database is used to redirect the corresponding functions to the
-correct API endpoints.
-
-This version of the database is used if an update fails. Please use
+Package functions use this database to find the URLs for GISCO files.
+They use the bundled copy if no cached copy is available and the API
+cannot be reached. Use
 [`gisco_get_cached_db()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_cached_db.md)
-with `update_cache = TRUE` to update the corresponding API endpoints.
+with `update_cache = TRUE` to refresh the cached database.
 
 ## See also
 
@@ -43,7 +42,7 @@ GISCO database and metadata:
 data("gisco_db")
 gisco_db |>
   dplyr::glimpse()
-#> Rows: 11,173
+#> Rows: 12,543
 #> Columns: 11
 #> $ id_giscor    <chr> "coastal_lines", "coastal_lines", "coastal_lines", "coast…
 #> $ year         <dbl> 2006, 2006, 2006, 2006, 2006, 2006, 2006, 2006, 2006, 200…
@@ -55,5 +54,5 @@ gisco_db |>
 #> $ ext          <chr> "csv", "geojson", "gpkg", "json", "pbf", "shp", "csv", "g…
 #> $ api_file     <chr> "csv/COAS_RG_01M_2006_3035.csv", "geojson/COAS_RG_01M_200…
 #> $ api_entry    <chr> "https://gisco-services.ec.europa.eu/distribution/v2/coas…
-#> $ last_updated <date> 2026-10-29, 2026-10-29, 2026-10-29, 2026-10-29, 2026-10-…
+#> $ last_updated <date> 2026-12-19, 2026-12-19, 2026-12-19, 2026-12-19, 2026-12-…
 ```
