@@ -22,6 +22,7 @@ convert_country_code <- function(names, out = "eurostat") {
     ) {
       code <- switch(out,
         "eurostat" = "XK",
+        "iso2c" = "XK",
         "iso3c" = "XKX"
       )
       return(code)

@@ -122,3 +122,11 @@ test_that("Country region filters return matching country codes", {
 
   expect_length(l_and_eu, length(eu) + length(l))
 })
+
+test_that("Kosovo is converted to ISO 3166-1 alpha-2 codes", {
+  expect_identical(convert_country_code("Kosovo", "iso2c"), "XK")
+  expect_identical(
+    convert_country_code(c("Spain", "XK"), "iso2c"),
+    c("ES", "XK")
+  )
+})
