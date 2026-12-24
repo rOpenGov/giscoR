@@ -85,6 +85,28 @@ convert_country_code_or_null <- function(names, out = "eurostat") {
   convert_country_code(names, out)
 }
 
+#' Add the alternative codes used for Greece and the United Kingdom
+#'
+#' Eurostat codes Greece as `"EL"` and the United Kingdom as `"UK"`, but some
+#' GISCO files use the ISO 3166-1 alpha-2 codes `"GR"` and `"GB"` instead (for
+#' example the 2001 and 2006 countries files, the 2001 to 2008 communes files,
+#' the 2001 and 2004 Urban Audit files and the airports files). Matching both
+#' codes keeps these countries when filtering.
+#'
+#' @param country A character vector of country codes or `NULL`.
+#'
+#' @return `country` with the alternative codes appended, or `NULL`.
+#' @noRd
+country_code_aliases <- function(country) {
+  if (is.null(country)) {
+    return(NULL)
+  }
+
+  aliases <- c(EL = "GR", GR = "EL", UK = "GB", GB = "UK")
+  extra <- unname(aliases[country[country %in% names(aliases)]])
+  unique(c(country, extra))
+}
+
 #' Filter a data frame by country values in one column
 #'
 #' @param data A data frame or [`sf`][sf::st_sf] object.
@@ -98,7 +120,7 @@ filter_by_country_col <- function(data, country = NULL, col = "CNTR_CODE") {
     return(data)
   }
 
-  data[data[[col]] %in% country, ]
+  data[data[[col]] %in% country_code_aliases(country), ]
 }
 
 #' Get country codes from country or region names

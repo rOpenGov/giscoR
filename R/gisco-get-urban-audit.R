@@ -125,13 +125,10 @@ gisco_get_urban_audit <- function(
     update_cache = update_cache,
     verbose = verbose,
     filters = function(file_local) {
-      make_sf_filter(file_local, country)
+      make_sf_filter(file_local, country_code_aliases(country))
     },
     post_process = function(data_sf) {
-      if (!is.null(country) && "CNTR_CODE" %in% names(data_sf)) {
-        data_sf <- data_sf[data_sf$CNTR_CODE %in% country, ]
-      }
-      data_sf
+      filter_by_country_col(data_sf, country, "CNTR_CODE")
     }
   )
 }

@@ -158,7 +158,7 @@ gisco_get_countries <- function(
     update_cache = update_cache,
     verbose = verbose,
     filters = function(file_local) {
-      make_sf_filter(file_local, cnt_region)
+      make_sf_filter(file_local, country_code_aliases(cnt_region))
     },
     post_process = function(data_sf) {
       filter_country_region(data_sf, country, region)
@@ -176,16 +176,19 @@ gisco_get_countries <- function(
 #'
 #' @noRd
 filter_country_region <- function(data_sf, country = NULL, region = NULL) {
-  if (!"CNTR_ID" %in% names(data_sf)) {
+  # The 2001 files identify countries in `CNTR_CODE` instead of `CNTR_ID`.
+  col <- intersect(c("CNTR_ID", "CNTR_CODE"), names(data_sf))
+  if (length(col) == 0) {
     return(data_sf)
   }
+  col <- col[1]
   fil_codes <- get_countrycodes_region(country, region)
   if (is.null(fil_codes)) {
     return(data_sf)
   }
 
-  data_sf <- filter_by_country_col(data_sf, fil_codes, "CNTR_ID")
-  data_sf <- data_sf[order(data_sf$CNTR_ID), ]
+  data_sf <- filter_by_country_col(data_sf, fil_codes, col)
+  data_sf <- data_sf[order(data_sf[[col]]), ]
 
   data_sf
 }

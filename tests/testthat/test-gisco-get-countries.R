@@ -321,3 +321,36 @@ test_that("Countries support GeoJSON and zipped shapefile downloads", {
 
   expect_length(list.files(cdir, recursive = TRUE, pattern = "shp.zip"), 1)
 })
+
+test_that("Country filters handle the 2001 and 2006 country files", {
+  # The 2001 file stores codes in CNTR_CODE, and both the 2001 and 2006 files
+  # code Greece as GR instead of EL.
+  data_2001 <- data.frame(CNTR_CODE = c("DE", "GR", "UK"), value = 1:3)
+  expect_identical(filter_country_region(data_2001, "Germany")$value, 1L)
+  expect_identical(filter_country_region(data_2001, "Greece")$value, 2L)
+  expect_identical(filter_country_region(data_2001, region = "EU")$value, 1:2)
+
+  data_2006 <- data.frame(CNTR_ID = c("DE", "GR", "UK"), value = 1:3)
+  expect_identical(filter_country_region(data_2006, "Greece")$value, 2L)
+  expect_identical(filter_country_region(data_2006, "EL")$value, 2L)
+  expect_identical(filter_country_region(data_2006, "GRC")$value, 2L)
+  expect_identical(filter_country_region(data_2006, region = "EU")$value, 1:2)
+})
+
+test_that("Greece is returned from country files that code it as GR", {
+  skip_on_cran()
+  skip_if_gisco_offline()
+
+  greece <- gisco_get_countries(year = 2006, country = "Greece")
+  expect_identical(greece$ISO3_CODE, "GRC")
+
+  eu <- gisco_get_countries(year = 2006, region = "EU")
+  expect_true("GRC" %in% eu$ISO3_CODE)
+
+  germany <- gisco_get_countries(
+    year = 2001,
+    country = "Germany",
+    cache = FALSE
+  )
+  expect_identical(germany$ISO3_CODE, "DEU")
+})
