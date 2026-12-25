@@ -2,8 +2,17 @@
 
 ## giscoR (development version)
 
-- `gisco_db` includes GISCO catalog metadata as of December 19, 2026,
+- `gisco_db` includes GISCO catalog metadata as of December 24, 2026,
   including the 2027 country and NUTS datasets.
+- Fix country filtering across datasets with inconsistent country codes
+  (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE`
+  column in the 2001 countries dataset
+  ([@charlescoverdale](https://github.com/charlescoverdale),
+  [\#144](https://github.com/rOpenGov/giscoR/issues/144)).
+- [`gisco_get_unit_country()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_unit.md)
+  now correctly retrieves the United Kingdom and Kosovo for the 2006
+  release ([@charlescoverdale](https://github.com/charlescoverdale),
+  [\#144](https://github.com/rOpenGov/giscoR/issues/144)).
 
 ## giscoR 1.3.1
 
@@ -293,8 +302,8 @@ CRAN release: 2024-08-28
   and
   [`gisco_get_nuts()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_nuts.md)
   add support for 2024 datasets
-  ([\#93](https://github.com/rOpenGov/giscoR/issues/93),
-  [@hannesaddec](https://github.com/hannesaddec)).
+  ([@hannesaddec](https://github.com/hannesaddec),
+  [\#93](https://github.com/rOpenGov/giscoR/issues/93)).
 - [`gisco_get_education()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_education.md)
   and
   [`gisco_get_healthcare()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_healthcare.md)
