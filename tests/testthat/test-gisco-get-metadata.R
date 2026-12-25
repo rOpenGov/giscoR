@@ -72,6 +72,7 @@ test_that("Metadata downloads to the metadata cache", {
     csv_file
   })
 
+  skip_if_gisco_offline()
   metadata <- gisco_get_metadata("countries", year = 2024, verbose = TRUE)
   expect_s3_class(metadata, "tbl_df")
   expect_identical(metadata$id, "ES")

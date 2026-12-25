@@ -20,6 +20,8 @@ test_that("GISCO URL helpers work", {
 })
 
 test_that("URL lookup errors have a package condition class", {
+  skip_on_cran()
+  skip_if_gisco_offline()
   expect_error(
     get_url_db(
       id = "postal_codes",

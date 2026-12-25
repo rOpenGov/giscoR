@@ -14,7 +14,7 @@ GISCO geodata distribution \code{datasets.json}.
 }
 \description{
 Database with the list of files in the GISCO geodata distribution as of
-2026-12-19.
+2026-12-24.
 }
 \details{
 Package functions use this database to find the URLs for GISCO files.

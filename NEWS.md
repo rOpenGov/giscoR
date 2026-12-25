@@ -1,6 +1,8 @@
 # giscoR (development version)
 
-- `gisco_db` includes GISCO catalog metadata as of December 19, 2026, including the 2027 country and NUTS datasets.
+- `gisco_db` includes GISCO catalog metadata as of December 24, 2026, including the 2027 country and NUTS datasets.
+- Fix country filtering across datasets with inconsistent country codes (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE` column in the 2001 countries dataset (@charlescoverdale, #144).
+- `gisco_get_unit_country()` now correctly retrieves the United Kingdom and Kosovo for the 2006 release (@charlescoverdale, #144).
 
 # giscoR 1.3.1
 
@@ -167,7 +169,7 @@ We recommend reviewing the updated documentation at
 
 ## Data updates
 
-- `gisco_get_countries()` and `gisco_get_nuts()` add support for 2024 datasets (#93, @hannesaddec).
+- `gisco_get_countries()` and `gisco_get_nuts()` add support for 2024 datasets (@hannesaddec, #93).
 - `gisco_get_education()` and `gisco_get_healthcare()` add the `year` argument and support 2020 and 2023 data.
 
 # giscoR 0.5.1

@@ -53,6 +53,7 @@ test_that("Urban Audit uses resolved GISCO files", {
     }
   )
 
+  skip_if_gisco_offline()
   urban <- gisco_get_urban_audit(
     level = "CITIES",
     country = "LU",

@@ -75,6 +75,7 @@ test_that("Postal codes use resolved GISCO files", {
     }
   )
 
+  skip_if_gisco_offline()
   postal_codes <- gisco_get_postal_codes(
     country = c("Malta", "LU"),
     cache_dir = "cache",
@@ -110,6 +111,7 @@ test_that("Postal codes select the requested EPSG", {
     }
   )
 
+  skip_if_gisco_offline()
   postal_codes <- gisco_get_postal_codes(epsg = 3035)
   expect_identical(postal_codes$CNTR_ID, "LU")
 })

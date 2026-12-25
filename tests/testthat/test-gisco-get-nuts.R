@@ -54,7 +54,7 @@ test_that("NUTS use resolved GISCO files", {
       )
     }
   )
-
+  skip_if_gisco_offline()
   nuts <- gisco_get_nuts(
     resolution = 60,
     cache = FALSE,

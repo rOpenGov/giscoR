@@ -44,6 +44,7 @@ test_that("Countries use resolved GISCO files", {
     }
   )
 
+  skip_if_gisco_offline()
   countries <- gisco_get_countries(
     resolution = 60,
     country = "ES",

@@ -164,10 +164,12 @@ test_that("Country unit validates year, EPSG, resolution and spatial type", {
 test_that("Country unit file names match the 2006 GISCO codes", {
   # The 2006 unit files are named with ISO codes (GR for Greece) except for
   # the United Kingdom, which is UK. Kosovo is XK.
+  skip_on_cran()
+  skip_if_gisco_offline()
+
   local_mocked_bindings(get_unit_files = function(unit_names, ...) {
     unit_names
   })
-
   expect_identical(
     gisco_get_unit_country(
       unit = c("United Kingdom", "GBR", "Kosovo", "Greece", "Spain"),

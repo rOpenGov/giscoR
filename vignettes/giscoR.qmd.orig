@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
   fig.path = "./",
   out.width = "100%"
 )
-
+options(width = 80, tibble.width = 80)
 knitr::knit_hooks$set(crop = knitr::hook_pdfcrop)
 ```
 
@@ -240,6 +240,9 @@ Eurostat data, 2021 NUTS 2 regions and **ggplot2**. You can also use
 #|   Orange indicates lower income categories and teal indicates higher
 #|   categories. Gray marks missing data.
 #| fig-dpi: 200
+#| output: false
+#| message: false
+#| warning: false
 # Load EU member data.
 library(giscoR)
 library(dplyr)

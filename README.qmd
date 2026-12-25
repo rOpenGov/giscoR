@@ -66,6 +66,11 @@ Consult the official [grid
 documentation](https://ec.europa.eu/eurostat/web/gisco/geodata/grids) before
 publication or redistribution.
 
+```{r}
+#| include: false
+options(width = 80, tibble.width = 80)
+```
+
 ## Installation
 
 ::: pkgdown-release
@@ -180,6 +185,9 @@ country_lines <- gisco_get_nuts(
 Use **eurostat** to download the population density data and select 2024.
 
 ```{r}
+#| output: false
+#| message: false
+#| warning: false
 # Retrieve Eurostat data.
 popdens <- get_eurostat("demo_r_d3dens", verbose = FALSE) |>
   filter(TIME_PERIOD == "2024-01-01")

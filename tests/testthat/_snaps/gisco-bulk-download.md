@@ -40,7 +40,7 @@
       gisco_bulk_download(year = "2000")
     Condition
       Error:
-      ! Years available for `giscoR::gisco_bulk_download()` are 2001, 2006, 2010, 2013, 2016, 2020, and 2024.
+      ! Years available for `giscoR::gisco_bulk_download()` are 2001, 2006, 2010, 2013, 2016, 2020, 2024, and 2027.
 
 ---
 

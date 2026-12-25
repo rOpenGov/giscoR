@@ -40,6 +40,8 @@ test_that("Coastal lines use resolved GISCO files", {
     }
   )
 
+  skip_on_cran()
+  skip_if_gisco_offline()
   coast <- gisco_get_coastal_lines(
     cache = FALSE,
     cache_dir = "cache",
