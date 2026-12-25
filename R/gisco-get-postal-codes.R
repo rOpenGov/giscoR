@@ -113,7 +113,7 @@ gisco_get_postal_codes <- function(
     update_cache = update_cache,
     verbose = verbose,
     filters = function(file_local) {
-      make_sf_filter(file_local, country)
+      make_sf_filter(file_local, country_code_aliases(country))
     }
   )
 }

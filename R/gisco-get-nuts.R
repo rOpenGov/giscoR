@@ -172,7 +172,7 @@ gisco_get_nuts <- function(
     verbose = verbose,
     filters = function(file_local) {
       c(
-        make_sf_filter(file_local, country_filter),
+        make_sf_filter(file_local, country_code_aliases(country_filter)),
         make_sf_filter(file_local, nuts_id, "NUTS_ID")
       )
     },

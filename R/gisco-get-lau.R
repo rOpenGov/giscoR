@@ -121,7 +121,7 @@ gisco_get_lau <- function(
     verbose = verbose,
     filters = function(file_local) {
       c(
-        make_sf_filter(file_local, country),
+        make_sf_filter(file_local, country_code_aliases(country)),
         make_sf_filter(file_local, gisco_id, "GISCO_ID")
       )
     },

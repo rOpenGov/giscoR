@@ -160,3 +160,42 @@ test_that("Country unit validates year, EPSG, resolution and spatial type", {
   expect_snapshot(gisco_get_unit_country(resolution = -1989), error = TRUE)
   expect_snapshot(gisco_get_unit_country(spatialtype = "foo"), error = TRUE)
 })
+
+test_that("Country unit file names match the 2006 GISCO codes", {
+  # The 2006 unit files are named with ISO codes (GR for Greece) except for
+  # the United Kingdom, which is UK. Kosovo is XK.
+  local_mocked_bindings(get_unit_files = function(unit_names, ...) {
+    unit_names
+  })
+
+  expect_identical(
+    gisco_get_unit_country(
+      unit = c("United Kingdom", "GBR", "Kosovo", "Greece", "Spain"),
+      year = 2006,
+      resolution = 20
+    ),
+    c(
+      "UK-region-20m-4326-2006.geojson",
+      "UK-region-20m-4326-2006.geojson",
+      "XK-region-20m-4326-2006.geojson",
+      "GR-region-20m-4326-2006.geojson",
+      "ES-region-20m-4326-2006.geojson"
+    )
+  )
+  expect_identical(
+    gisco_get_unit_country(
+      unit = "United Kingdom",
+      year = 2024,
+      resolution = 20
+    ),
+    "UK-region-20m-4326-2024.geojson"
+  )
+})
+
+test_that("Country unit downloads the 2006 United Kingdom file", {
+  skip_on_cran()
+  skip_if_gisco_offline()
+
+  uk <- gisco_get_unit_country("United Kingdom", year = 2006, resolution = 20)
+  expect_identical(uk$CNTR_ID, "UK")
+})

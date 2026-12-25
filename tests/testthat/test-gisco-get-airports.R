@@ -38,6 +38,21 @@ test_that("Airports use the legacy geodata reader", {
   expect_identical(airports$CNTR_CODE, "ES")
 })
 
+test_that("Airports keep Greek and British airports coded with ISO codes", {
+  # The 2006 file codes Greece as GR, and the 2024 file mixes GR and EL.
+  local_mocked_bindings(read_gisco_dataset = function(url, ...) {
+    data.frame(
+      CNTR_CODE = c("GR", "EL", "GR", "UK", "ES"),
+      name = letters[1:5]
+    )
+  })
+
+  greece <- c("a", "b", "c")
+  expect_identical(gisco_get_airports(country = "Greece")$name, greece)
+  expect_identical(gisco_get_airports(country = "EL")$name, greece)
+  expect_identical(gisco_get_airports(country = "GBR")$name, "d")
+})
+
 test_that("Airports select the 2006 file", {
   local_mocked_bindings(read_gisco_dataset = function(url, ...) {
     expect_match(url, "AIRP_SH[.]zip$")

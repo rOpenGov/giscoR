@@ -20,6 +20,21 @@ test_that("Country column filter works", {
   expect_identical(filter_by_country_col(data, "ES", "missing"), data)
 })
 
+test_that("Country column filter matches both codes for Greece and the UK", {
+  # Some GISCO files use the ISO codes GR and GB instead of EL and UK.
+  data <- data.frame(
+    CNTR_CODE = c("GR", "EL", "GB", "UK", "ES"),
+    value = 1:5
+  )
+
+  expect_null(country_code_aliases(NULL))
+  expect_identical(country_code_aliases(c("EL", "ES")), c("EL", "ES", "GR"))
+  expect_identical(country_code_aliases("UK"), c("UK", "GB"))
+  expect_identical(filter_by_country_col(data, "EL")$value, c(1L, 2L))
+  expect_identical(filter_by_country_col(data, "UK")$value, c(3L, 4L))
+  expect_identical(filter_by_country_col(data, "ES")$value, 5L)
+})
+
 test_that("Country code conversion reports unresolved names", {
   skip_on_cran()
   skip_if_gisco_offline()
@@ -106,4 +121,12 @@ test_that("Country region filters return matching country codes", {
   l_and_eu <- get_countrycodes_region(region = c("Americas", "EU"))
 
   expect_length(l_and_eu, length(eu) + length(l))
+})
+
+test_that("Kosovo is converted to ISO 3166-1 alpha-2 codes", {
+  expect_identical(convert_country_code("Kosovo", "iso2c"), "XK")
+  expect_identical(
+    convert_country_code(c("Spain", "XK"), "iso2c"),
+    c("ES", "XK")
+  )
 })

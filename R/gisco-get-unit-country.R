@@ -89,6 +89,11 @@ gisco_get_unit_country <- function(
     "eurostat"
   )
   unit_code <- convert_country_code(unit, use_code)
+  # The 2006 unit files use ISO codes except for the United Kingdom, which is
+  # "UK" (as in the 2006 countries file) rather than "GB".
+  if (year == "2006") {
+    unit_code[unit_code == "GB"] <- "UK"
+  }
 
   unit_names <- build_unit_filenames(unit_code, type, epsg, year, res_txt)
 
