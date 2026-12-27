@@ -117,8 +117,8 @@ gisco_response_is_error <- function(
 #' @param check_error A logical value indicating whether HTTP error responses
 #'   should return `NULL`.
 #'
-#' @return An `httr2_response` object or `NULL` for offline or error
-#'   responses.
+#' @return An `httr2_response` object or `NULL` if the connection fails or
+#'   `check_error = TRUE` and the server returns an HTTP error.
 #' @noRd
 gisco_perform_request <- function(
   req,
@@ -214,6 +214,13 @@ gisco_resp_body_json <- function(resp, ...) {
 }
 
 #' Get an HTTP configuration value from options or environment variables
+#'
+#' @param option The name of the \R option to check first.
+#' @param envvar The environment variable to read if the option is unset.
+#' @param default The fallback value.
+#'
+#' @return The option value, the numeric value of the environment variable
+#'   or `default` if the variable is missing or cannot be parsed as a number.
 #' @noRd
 gisco_http_config <- function(option, envvar, default) {
   opt <- getOption(option, NULL)
@@ -235,6 +242,8 @@ gisco_http_config <- function(option, envvar, default) {
 }
 
 #' Get the timeout setting for GISCO HTTP requests
+#'
+#' @return The timeout in seconds. Defaults to 300 seconds.
 #' @noRd
 gisco_timeout <- function() {
   gisco_http_config("gisco_timeout", "GISCO_TIMEOUT", 300L)

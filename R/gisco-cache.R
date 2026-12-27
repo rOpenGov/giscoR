@@ -12,8 +12,8 @@
 #' @param cache_dir A path to a cache directory. If `NULL`, the function
 #'   stores cached files in a temporary directory (see [base::tempdir()]).
 #' @param install If `TRUE`, install the cache path on your local machine for
-#'   use in future sessions. Defaults to `FALSE`. If `cache_dir` is `FALSE`,
-#'   `install` is automatically set to `FALSE`.
+#'   use in future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`,
+#'   the function uses a temporary directory and sets `install` to `FALSE`.
 #' @param overwrite If `TRUE`, overwrite an existing
 #'   `GISCO_CACHE_DIR` that you already have on your local machine.
 #'
@@ -48,10 +48,9 @@
 #' Sometimes cached files may be corrupt. In that case, try downloading the
 #' data by setting `update_cache = TRUE` in the corresponding function.
 #'
-#' If you experience a download problem, try to download the corresponding
-#' file by another method and save it in your `cache_dir`. Use
-#' `verbose = TRUE` to debug the API query and [gisco_detect_cache_dir()] to
-#' identify your cached path.
+#' If a download fails, run the function with `verbose = TRUE` to find the
+#' cache subdirectory for the dataset. Download the file manually and save it
+#' in that subdirectory under its original name.
 #'
 #' @note
 #'
@@ -114,7 +113,7 @@ gisco_set_cache_dir <- function(
 
   # Validate inputs.
   cli_abort_if_not(
-    "{.arg cache_dir} must be character." = is.character(cache_dir)
+    "{.arg cache_dir} must be a character vector." = is.character(cache_dir)
   )
   # Create and expand the cache path.
   cache_dir <- create_cache_dir(cache_dir)
@@ -176,13 +175,9 @@ gisco_detect_cache_dir <- function() {
 #' Clear your \CRANpkg{giscoR} cache directory
 #'
 #' @description
-#' **Use this function with caution**. It clears your cached data and
-#' configuration, specifically:
-#'
-#' - Deletes the \CRANpkg{giscoR} config directory
-#'   (`tools::R_user_dir("giscoR", "config")`).
-#' - Deletes the `cache_dir` directory.
-#' - Deletes the value stored in `Sys.getenv("GISCO_CACHE_DIR")`.
+#' **Use this function with caution.** By default, it deletes the active cache
+#' directory and all its contents. Set `cached_data = FALSE` to keep the files.
+#' Set `config = TRUE` to delete the saved cache configuration as well.
 #'
 #' @rdname gisco_clear_cache
 #' @family cache_utils
@@ -194,8 +189,8 @@ gisco_detect_cache_dir <- function() {
 #' @return Invisible. Called for its side effects.
 #'
 #' @details
-#' Fully resets your cache state as if you had never installed or used
-#' \CRANpkg{giscoR}.
+#' Every call sets `GISCO_CACHE_DIR` to an empty string for the current
+#' session, regardless of `config` and `cached_data`.
 #'
 #' @seealso [tools::R_user_dir()]
 #'
@@ -321,6 +316,7 @@ create_cache_dir <- function(cache_dir = NULL) {
 #' @param old A path to the old cache config folder.
 #' @param new A path to the new cache config folder.
 #'
+#' @return An invisible `NULL`.
 #' @noRd
 migrate_cache <- function(
   old = gisco_legacy_user_dir(),

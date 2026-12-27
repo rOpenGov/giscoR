@@ -55,6 +55,8 @@ read_unit_file_sf <- function(file, post_process = NULL) {
 #' Download or read GISCO single-unit files
 #'
 #' @inheritParams download_url
+#' @param cache If `TRUE`, reuse and store local files. If `FALSE`, read each
+#'   file directly from its URL.
 #' @param dataset A character string with the local dataset name.
 #' @param api_id A character string with the GISCO geodata distribution path
 #'   identifier.

@@ -13,6 +13,7 @@
 #' @param level A character string with the level for Urban Audit datasets.
 #' @param ext A character string with the file extension.
 #' @param fn A character string with the function name for messages.
+#' @param db The GISCO distribution index to search.
 #'
 #' @return A character string with the URL.
 #' @noRd
@@ -117,7 +118,7 @@ get_url_db <- function(
 
 #' Resolve a GISCO database URL and local file name
 #'
-#' @inheritParams get_url_db
+#' @param ... Arguments passed to `get_url_db()`.
 #'
 #' @return A list with `url` and `name`.
 #' @noRd
@@ -187,7 +188,7 @@ eurostat_gisco_geodata_url <- function(filename) {
 #'   file.
 #' @param verbose A logical value indicating whether to print messages.
 #'
-#' @return The local file path of the downloaded file.
+#' @return The local file path or `NULL` if the download fails.
 #'
 #' @noRd
 download_url <- function(
@@ -334,18 +335,25 @@ replace_cached_file <- function(source, destination) {
   destination
 }
 
+#' Rename a cached file
+#'
+#' @param source The current file path.
+#' @param destination The new file path.
+#'
+#' @return A logical vector indicating which files were successfully renamed.
+#' @noRd
 # nocov start
 rename_cached_file <- function(source, destination) {
   file.rename(source, destination)
 }
 # nocov end
 
-#' Internal function to get the response body from a URL
+#' Request a URL and return the HTTP response
 #'
 #' @param url A character string with the URL to download.
 #' @param verbose A logical value indicating whether to print messages.
 #'
-#' @return The response object from httr2.
+#' @return An `httr2_response` object or `NULL` if the request fails.
 #'
 #' @noRd
 get_request_body <- function(url, verbose = TRUE) {
@@ -375,6 +383,7 @@ get_request_body <- function(url, verbose = TRUE) {
 #'
 #' Never used by the package.
 #'
+#' @return An invisible `NULL`.
 #' @noRd
 for_import_jsonlite <- function() {
   # Request JSON from the package website.
@@ -398,7 +407,10 @@ gisco_resp_body_string <- function(resp) {
   httr2::resp_body_string(resp)
 }
 
-#' Wrapper for `is_404()` in tests
+#' Check whether to simulate an HTTP 404 response
+#'
+#' @param ... Unused arguments accepted by test helpers.
+#' @return `FALSE` unless a test overrides this function.
 #' @noRd
 is_404 <- function(...) {
   FALSE

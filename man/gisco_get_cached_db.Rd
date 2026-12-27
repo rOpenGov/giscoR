@@ -21,9 +21,9 @@ A \link[tibble:tbl_df]{tibble} or \code{NULL} if a refresh fails.
 Read or update the cached index of files in the GISCO geodata distribution.
 }
 \details{
-The cached database is stored in the \CRANpkg{giscoR} cache path. See
-\code{\link[=gisco_set_cache_dir]{gisco_set_cache_dir()}} for details. The cached database is used in
-subsequent \R sessions.
+By default, the database is cached in a temporary directory. To reuse it
+across \R sessions, call \code{\link[=gisco_set_cache_dir]{gisco_set_cache_dir()}} with an explicit path and
+\code{install = TRUE}.
 
 On new GISCO data releases, you can access the updated data by refreshing
 the cached database without waiting for a new version of

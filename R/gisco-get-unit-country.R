@@ -13,6 +13,8 @@
 #' @rdname gisco_get_unit
 #' @family downloads
 #' @inheritParams gisco_get_countries
+#' @param resolution The map scale denominator in millions. Use `1`, `3`, `10`,
+#'   `20` or `60` as a number or a string without leading zeros.
 #' @param unit A character vector of unit IDs to download. See **Details**.
 #' @param year A character string or numeric value with the release year of the
 #'   file.

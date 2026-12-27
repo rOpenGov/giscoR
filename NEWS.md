@@ -124,7 +124,7 @@ We recommend reviewing the updated documentation at
 
 ## Renamed functions
 
-- `gisco_address_api()` replaces `gisco_addressapi()`. The old name remains available as an alias.
+- The `gisco_address_api_*()` functions replace their `gisco_addressapi_*()` counterparts. The old names remain available as aliases.
 - `gisco_get_coastal_lines()` replaces `gisco_get_coastallines()`. The old name remains available as an alias.
 - `gisco_get_postal_codes()` replaces `gisco_get_postalcodes()`. The old name remains available as an alias.
 

@@ -5,6 +5,7 @@
 #'
 #' @param verbose A logical value indicating whether to print the message.
 #' @param ... Character strings to be combined into the message.
+#' @param .envir The environment used to report validation errors.
 #'
 #' @return
 #' Invisibly returns `NULL`. Prints messages to the console if `verbose` is
@@ -114,9 +115,8 @@ warn_deprecated_cache <- function(cache, what) {
 #' Row-bind data frames filling missing columns with `NA`
 #'
 #' @param a_list A list of data frames or lists to row bind.
-#' @return
-#' A data frame resulting from row binding the input data frames or `sf`
-#' objects.
+#' @return The row-bound result of the non-`NULL` inputs.
+#'   Returns `NULL` if the list is empty or all elements are `NULL`.
 #'
 #' @noRd
 rbind_fill <- function(a_list) {
@@ -140,6 +140,13 @@ rbind_fill <- function(a_list) {
   binded
 }
 
+#' Treat empty inputs as missing
+#'
+#' @param x A vector to check.
+#'
+#' @return `NULL` if `x` is empty or contains only missing values or empty
+#'   strings. Otherwise, the original vector.
+#' @noRd
 ensure_null <- function(x) {
   x_init <- x
   x <- as.vector(x)
@@ -204,6 +211,16 @@ format_bulk_resolution <- function(resolution) {
   format_unit_resolution(resolution)
 }
 
+#' Abort on the first failed condition
+#'
+#' @param ... Named logical conditions. Each name is the error message to
+#'   display if the corresponding condition does not evaluate to `TRUE`.
+#' @param .call The call or environment to associate with the error.
+#' @param .envir The environment in which to evaluate message expressions.
+#' @param .frame The environment in which to signal the error.
+#'
+#' @return An invisible `NULL` if all conditions are `TRUE`.
+#' @noRd
 # https://github.com/r-lib/cli/issues/672
 # Thanks to https://github.com/wurli
 cli_abort_if_not <- function(

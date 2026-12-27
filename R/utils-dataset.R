@@ -1,6 +1,8 @@
 #' Read an aggregated GISCO dataset
 #'
 #' @inheritParams download_url
+#' @param cache If `FALSE`, read directly from the URL unless the file is a
+#'   ZIP archive or a shapefile. Direct reads skip the SQL filters.
 #' @param filters A named list where names are column names and values are the
 #'   values to match, or a function that receives the local file path and
 #'   returns that list.
@@ -63,6 +65,7 @@ read_gisco_dataset <- function(
 #' @param data An [`sf`][sf::st_sf] object included in the package.
 #' @param data_name A character string with the packaged dataset object name.
 #' @param post_process Optional function applied before returning the data.
+#' @param .envir The environment used to report validation errors.
 #'
 #' @return An [`sf`][sf::st_sf] object or `NULL` when the packaged dataset does
 #' not match.

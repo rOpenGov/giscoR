@@ -76,7 +76,7 @@ convert_country_code <- function(names, out = "eurostat") {
 #'
 #' @inheritParams convert_country_code
 #'
-#' @return A vector of names or `NULL` when `names` is `NULL`.
+#' @return A character vector of country codes or `NULL` if `names` is `NULL`.
 #' @noRd
 convert_country_code_or_null <- function(names, out = "eurostat") {
   if (is.null(names)) {

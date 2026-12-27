@@ -49,8 +49,8 @@
 #'
 #' @source <https://gisco-services.ec.europa.eu/distribution/v2/>.
 #'
-#' @seealso [gisco_get_metadata()] to inspect available datasets, years and
-#'   file formats before downloading.
+#' @seealso [gisco_get_cached_db()] to check dataset IDs, release years and
+#'   file extensions in the GISCO distribution index.
 #'
 #' @encoding UTF-8
 #' @export

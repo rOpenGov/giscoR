@@ -5,7 +5,9 @@
 #' <https://gisco-services.ec.europa.eu/distribution/v2/>.
 #'
 #' @keywords internal
-#' @return A logical.
+#' @return `TRUE` if the request succeeds or `FALSE` if it fails or is skipped.
+#'   By default, noninteractive sessions skip the check. Set `NOT_CRAN` to
+#'   `"true"` to enable it in these sessions.
 #'
 #' @encoding UTF-8
 #' @export
@@ -31,9 +33,11 @@ gisco_check_access <- function() {
   !is.null(resp)
 }
 
-#' Check whether the current session is running on CRAN
+#' Decide whether to skip the GISCO access check
 #'
-#' @return A logical.
+#' @return If `NOT_CRAN` is unset or empty, return `TRUE` in noninteractive
+#'   sessions and `FALSE` in interactive sessions. Otherwise, return `FALSE`
+#'   only when `NOT_CRAN` evaluates to `TRUE`.
 #' @noRd
 on_cran <- function() {
   env <- Sys.getenv("NOT_CRAN")

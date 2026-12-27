@@ -14,10 +14,10 @@
 #' @family api
 #' @inheritParams gisco_get_countries verbose
 #' @param x,y A character string or numeric value with the coordinates to
-#'   identify, expressed in the CRS selected by `epsg`. For Geonames, use
+#'   identify, expressed in the CRS selected by `epsg`. For GeoNames, use
 #'   longitude and latitude in EPSG:4326.
 #' @param xmin,ymin,xmax,ymax A character string or numeric value with bounding
-#'   box coordinates in EPSG:4326 to identify geonames within the box. The
+#'   box coordinates in EPSG:4326 to find place names within the box. The
 #'   extent must not exceed five degrees in either dimension.
 #' @param nuts_id A character string with the NUTS ID code.
 #' @param epsg A character string or numeric value with the EPSG code for the
@@ -35,18 +35,18 @@
 #'
 #' @return
 #' A [tibble][tibble::tbl_df] when `geometry = FALSE`, or an
-#' [`sf`][sf::st_sf] object when `geometry = TRUE`. Geonames always returns
+#' [`sf`][sf::st_sf] object when `geometry = TRUE`. GeoNames always returns
 #' an [`sf`][sf::st_sf] object. Failed requests return `NULL`.
 #'
 #' @details
 #' The service also supports identifier lookups for other datasets and
-#' Geonames name searches. These lookup modes are not exposed by the
+#' name searches in GeoNames. These lookup modes are not exposed by the
 #' corresponding functions in \CRANpkg{giscoR}. Only the NUTS function
 #' supports lookup by ID through `nuts_id`.
 #'
 #' The available endpoints are:
 #'
-#' - `gisco_id_api_geonames()`: Get geographic placenames from longitude and
+#' - `gisco_id_api_geonames()`: Get place names from longitude and
 #'   latitude coordinates or a bounding box.
 #' - `gisco_id_api_nuts()`: Return NUTS regions from coordinates or an ID.
 #' - `gisco_id_api_lau()`: Return the ID and, optionally, geometry for Local
@@ -272,6 +272,8 @@ gisco_id_api_census_grid <- function(
 #' @param verbose A logical value indicating whether to print verbose output.
 #' @param endpoint The specific endpoint to query.
 #'
+#' @return An [`sf`][sf::st_sf] object for spatial queries or a
+#'   [tibble][tibble::tbl_df] for attributes. Failed requests return `NULL`.
 #' @noRd
 prepare_id_query <- function(
   nuts_id = NULL,
@@ -329,7 +331,11 @@ prepare_id_query <- function(
 #' @param custom_query A named list with the query arguments.
 #' @param apiurl The API endpoint URL.
 #' @param verbose A logical value indicating whether to print verbose output.
+#' @param .envir The environment used to report validation errors.
 #'
+#' @return An [`sf`][sf::st_sf] object for GeoJSON or a
+#'   [tibble][tibble::tbl_df] for JSON attributes.
+#'   Returns `NULL` if the request fails.
 #' @noRd
 call_id_api <- function(
   custom_query,

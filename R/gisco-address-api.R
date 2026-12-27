@@ -329,6 +329,7 @@ gisco_address_api_most_populated_cell <- function(
 #' @param custom_query A named list with the query arguments.
 #' @param apiurl The API endpoint URL.
 #' @param verbose A logical value indicating whether to print verbose output.
+#' @param .envir The environment used to report validation errors.
 #'
 #' @return
 #' An [`sf`][sf::st_sf] object or a [tibble][tibble::tbl_df]. Failed requests

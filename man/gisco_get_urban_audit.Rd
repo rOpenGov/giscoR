@@ -60,10 +60,14 @@ Available values are:
 \item{country}{A character vector of country names, ISO 3166-1 alpha-3
 codes or Eurostat country codes. See \code{\link[countrycode:countrycode]{countrycode::countrycode()}}.}
 
-\item{level}{A character string with the Urban Audit level. Possible values
-are \code{"all"} (the default), which downloads the full dataset, \code{"CITIES"},
-\code{"FUA"} and, for versions prior to \code{year = 2020}, \code{"GREATER_CITIES"},
-\code{"CITY"}, \code{"KERN"} or \code{"LUZ"}.}
+\item{level}{A character string specifying the Urban Audit level. Use
+\code{"all"} (the default) for the full dataset. Other values depend on the
+release year.
+\itemize{
+\item 2001 and 2004: \code{"CITY"}, \code{"KERN"} or \code{"LUZ"}.
+\item 2014, 2018 and 2020: \code{"CITIES"}, \code{"FUA"} or \code{"GREATER_CITIES"}.
+\item 2021 and 2024: \code{"CITIES"} or \code{"FUA"}.
+}}
 
 \item{ext}{A character string with the extension of the file (default
 \code{"gpkg"}). One of

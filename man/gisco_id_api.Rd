@@ -83,11 +83,11 @@ gisco_id_api_census_grid(
 }
 \arguments{
 \item{x, y}{A character string or numeric value with the coordinates to
-identify, expressed in the CRS selected by \code{epsg}. For Geonames, use
+identify, expressed in the CRS selected by \code{epsg}. For GeoNames, use
 longitude and latitude in EPSG:4326.}
 
 \item{xmin, ymin, xmax, ymax}{A character string or numeric value with bounding
-box coordinates in EPSG:4326 to identify geonames within the box. The
+box coordinates in EPSG:4326 to find place names within the box. The
 extent must not exceed five degrees in either dimension.}
 
 \item{verbose}{A logical value indicating whether to display informational
@@ -113,7 +113,7 @@ parameter. If \code{NULL}, the service uses level \code{3} for coordinate lookup
 }
 \value{
 A \link[tibble:tbl_df]{tibble} when \code{geometry = FALSE}, or an
-\code{\link[sf:st_sf]{sf}} object when \code{geometry = TRUE}. Geonames always returns
+\code{\link[sf:st_sf]{sf}} object when \code{geometry = TRUE}. GeoNames always returns
 an \code{\link[sf:st_sf]{sf}} object. Failed requests return \code{NULL}.
 }
 \description{
@@ -126,13 +126,13 @@ Each endpoint has a corresponding function in \CRANpkg{giscoR}. See
 }
 \details{
 The service also supports identifier lookups for other datasets and
-Geonames name searches. These lookup modes are not exposed by the
+name searches in GeoNames. These lookup modes are not exposed by the
 corresponding functions in \CRANpkg{giscoR}. Only the NUTS function
 supports lookup by ID through \code{nuts_id}.
 
 The available endpoints are:
 \itemize{
-\item \code{gisco_id_api_geonames()}: Get geographic placenames from longitude and
+\item \code{gisco_id_api_geonames()}: Get place names from longitude and
 latitude coordinates or a bounding box.
 \item \code{gisco_id_api_nuts()}: Return NUTS regions from coordinates or an ID.
 \item \code{gisco_id_api_lau()}: Return the ID and, optionally, geometry for Local

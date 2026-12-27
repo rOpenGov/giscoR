@@ -23,8 +23,8 @@ stores cached files in a temporary directory (see \code{\link[base:tempdir]{base
 \code{GISCO_CACHE_DIR} that you already have on your local machine.}
 
 \item{install}{If \code{TRUE}, install the cache path on your local machine for
-use in future sessions. Defaults to \code{FALSE}. If \code{cache_dir} is \code{FALSE},
-\code{install} is automatically set to \code{FALSE}.}
+use in future sessions. Defaults to \code{FALSE}. If \code{cache_dir} is \code{NULL},
+the function uses a temporary directory and sets \code{install} to \code{FALSE}.}
 
 \item{verbose}{A logical value indicating whether to display informational
 messages.}
@@ -78,10 +78,9 @@ corresponding function. See the example in \code{\link[=gisco_get_nuts]{gisco_ge
 Sometimes cached files may be corrupt. In that case, try downloading the
 data by setting \code{update_cache = TRUE} in the corresponding function.
 
-If you experience a download problem, try to download the corresponding
-file by another method and save it in your \code{cache_dir}. Use
-\code{verbose = TRUE} to debug the API query and \code{\link[=gisco_detect_cache_dir]{gisco_detect_cache_dir()}} to
-identify your cached path.
+If a download fails, run the function with \code{verbose = TRUE} to find the
+cache subdirectory for the dataset. Download the file manually and save it
+in that subdirectory under its original name.
 }
 
 \examples{

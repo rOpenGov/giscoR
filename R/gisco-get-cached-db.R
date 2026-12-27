@@ -9,9 +9,9 @@
 #' @return A [tibble][tibble::tbl_df] or `NULL` if a refresh fails.
 #'
 #' @details
-#' The cached database is stored in the \CRANpkg{giscoR} cache path. See
-#' [gisco_set_cache_dir()] for details. The cached database is used in
-#' subsequent \R sessions.
+#' By default, the database is cached in a temporary directory. To reuse it
+#' across \R sessions, call [gisco_set_cache_dir()] with an explicit path and
+#' `install = TRUE`.
 #'
 #' On new GISCO data releases, you can access the updated data by refreshing
 #' the cached database without waiting for a new version of
@@ -219,7 +219,8 @@ recode_distribution_db_ids <- function(db) {
 #'
 #' @param entry_point A character string with the GISCO geodata distribution
 #'   entry point.
-#' @return A [tibble][tibble::tbl_df] with the data from the API.
+#' @return A [tibble][tibble::tbl_df] with the API data or `NULL` if the index
+#'   request fails or no files can be retrieved.
 #' @noRd
 scrap_api_data <- function(entry_point) {
   url_api <- gisco_distribution_url()

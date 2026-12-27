@@ -65,15 +65,8 @@ the \strong{Caching strategies} section in \code{\link[=gisco_set_cache_dir]{gis
 \item{verbose}{A logical value indicating whether to display informational
 messages.}
 
-\item{resolution}{A character string or numeric value with the geospatial
-data resolution. One of:
-\itemize{
-\item \code{"60"}: 1:60 million.
-\item \code{"20"}: 1:20 million.
-\item \code{"10"}: 1:10 million.
-\item \code{"03"}: 1:3 million.
-\item \code{"01"}: 1:1 million.
-}}
+\item{resolution}{The map scale denominator in millions. Use \code{1}, \code{3}, \code{10},
+\code{20} or \code{60} as a number or a string without leading zeros.}
 
 \item{spatialtype}{A character string giving the geometry type. Use \code{"RG"}
 for regions (polygons or multipolygons) or \code{"LB"} for labels (points).}

@@ -3,7 +3,7 @@
 #'
 #' @param file_local Local file path or URL to the geospatial file.
 #' @param q Optional SQL query string to filter the data during reading.
-#' @param ... Additional arguments passed to `sf::read_sf()`.
+#' @param ... Additional arguments are currently ignored.
 #'
 #' @return An [`sf`][sf::st_sf] object containing the geospatial data.
 #'
@@ -234,6 +234,11 @@ read_geo_file_sf_filtered <- function(
   read_geo_file_sf(file_local, q = q)
 }
 
+#' Find the layer with the most features
+#'
+#' @inheritParams read_geo_file_sf
+#' @return The name of the first layer with the highest feature count.
+#' @noRd
 get_sf_layer_name <- function(file_local) {
   layer <- sf::st_layers(file_local)
   layer <- layer[which.max(layer$features), ]$name

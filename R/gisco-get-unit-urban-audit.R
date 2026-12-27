@@ -26,7 +26,7 @@
 #'     scale_fill_viridis_d() +
 #'     labs(
 #'       title = "Valencia",
-#'       subtitle = "Urban Audit 2020",
+#'       subtitle = "Urban Audit 2024",
 #'       fill = "Category"
 #'     )
 #' }

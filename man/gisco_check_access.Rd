@@ -8,7 +8,9 @@
 gisco_check_access()
 }
 \value{
-A logical.
+\code{TRUE} if the request succeeds or \code{FALSE} if it fails or is skipped.
+By default, noninteractive sessions skip the check. Set \code{NOT_CRAN} to
+\code{"true"} to enable it in these sessions.
 }
 \description{
 Check if \R has access to resources at

@@ -119,8 +119,8 @@ unlink(tmp, force = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=gisco_get_metadata]{gisco_get_metadata()}} to inspect available datasets, years and
-file formats before downloading.
+\code{\link[=gisco_get_cached_db]{gisco_get_cached_db()}} to check dataset IDs, release years and
+file extensions in the GISCO distribution index.
 
 Bulk and single-unit downloads:
 \code{\link{gisco_get_unit}}

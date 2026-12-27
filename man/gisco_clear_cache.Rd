@@ -20,18 +20,13 @@ messages.}
 Invisible. Called for its side effects.
 }
 \description{
-\strong{Use this function with caution}. It clears your cached data and
-configuration, specifically:
-\itemize{
-\item Deletes the \CRANpkg{giscoR} config directory
-(\code{tools::R_user_dir("giscoR", "config")}).
-\item Deletes the \code{cache_dir} directory.
-\item Deletes the value stored in \code{Sys.getenv("GISCO_CACHE_DIR")}.
-}
+\strong{Use this function with caution.} By default, it deletes the active cache
+directory and all its contents. Set \code{cached_data = FALSE} to keep the files.
+Set \code{config = TRUE} to delete the saved cache configuration as well.
 }
 \details{
-Fully resets your cache state as if you had never installed or used
-\CRANpkg{giscoR}.
+Every call sets \code{GISCO_CACHE_DIR} to an empty string for the current
+session, regardless of \code{config} and \code{cached_data}.
 }
 \examples{
 
