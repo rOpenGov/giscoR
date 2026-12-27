@@ -163,7 +163,7 @@
 NUTS 3 and LAU geometries returned by the GISCO ID service API
 </p>
 </div>
-<p>You can also query NUTS regions by ID. The service supports identifier lookups for other datasets and Geonames name searches, but these lookup modes are not exposed by the corresponding <strong>giscoR</strong> functions:</p>
+<p>You can also query NUTS regions by ID. The service supports identifier lookups for other datasets and name searches in GeoNames, but these lookup modes are not exposed by the corresponding <strong>giscoR</strong> functions:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gisco_id_api.html">gisco_id_api_nuts</a></span><span class="op">(</span>nuts_id <span class="op">=</span> <span class="st">"ES21"</span>, nuts_level <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Simple feature collection with 1 feature and 1 field</span></span>
@@ -246,7 +246,7 @@ NUTS 3 and LAU geometries returned by the GISCO ID service API
 <span><span class="co">#&gt; 14 RUE DU CIMETIÈRE        4974 </span></span>
 <span><span class="co">#&gt; 15 RUE JEAN-PIERRE KIRSCH  4974 </span></span>
 <span><span class="co">#&gt; 16 SAUER AARBECHT          4974</span></span></code></pre></div>
-<p>Use <code><a href="../reference/gisco_address_api.html">gisco_address_api_search()</a></code> for structured or freeform geocoding. Structured searches can match approximate spellings. Searches return at most 1,000 addresses. Use <code><a href="../reference/gisco_address_api.html">gisco_address_api_bbox()</a></code> to get a bounding box for the returned address points.</p>
+<p>Use <code><a href="../reference/gisco_address_api.html">gisco_address_api_search()</a></code> for structured or freeform geocoding. Structured searches can match approximate spellings. Searches return at most 1,000 addresses. Use <code><a href="../reference/gisco_address_api.html">gisco_address_api_bbox()</a></code> to get the bounding box of an address component. The example below requests the bounding box of Luxembourg City and searches for addresses on Rue Alphonse Weicker.</p>
 <p>Freeform queries use the <code>q</code> argument to search for an address in a single string and do not support approximate string matching. Autocomplete through <code>/search?suggest=</code> is not implemented in <strong>giscoR</strong>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">freeform</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gisco_address_api.html">gisco_address_api_search</a></span><span class="op">(</span>q <span class="op">=</span> <span class="st">"alphonse weicker luxembourg"</span><span class="op">)</span></span></code></pre></div>
@@ -316,7 +316,7 @@ Structured address search result and city bounding box
 <ul>
 <li>Which NUTS region contains this coordinate?</li>
 <li>Which LAU contains this coordinate?</li>
-<li>What address is closest to this coordinate?</li>
+<li>Which addresses are near this coordinate?</li>
 <li>Which address components are available for a country, province or city?</li>
 </ul>
 <p>For repeated spatial analysis over many records, downloading a full dataset and joining locally is often more robust than making one API request per row. API requests are best suited to interactive lookup, validation and small batches.</p>

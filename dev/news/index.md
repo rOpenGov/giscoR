@@ -222,10 +222,9 @@ We recommend reviewing the updated documentation at
 
 ### Renamed functions
 
-- [`gisco_address_api()`](https://ropengov.github.io/giscoR/dev/reference/gisco_address_api.md)
-  replaces
-  [`gisco_addressapi()`](https://ropengov.github.io/giscoR/dev/reference/gisco_address_api.md).
-  The old name remains available as an alias.
+- The `gisco_address_api_*()` functions replace their
+  `gisco_addressapi_*()` counterparts. The old names remain available as
+  aliases.
 - [`gisco_get_coastal_lines()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_coastal_lines.md)
   replaces
   [`gisco_get_coastallines()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_coastal_lines.md).

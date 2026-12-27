@@ -145,10 +145,12 @@ codes or Eurostat country codes. See <code><a href="https://rdrr.io/pkg/countryc
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
-<dd><p>A character string with the Urban Audit level. Possible values
-are <code>"all"</code> (the default), which downloads the full dataset, <code>"CITIES"</code>,
-<code>"FUA"</code> and, for versions prior to <code>year = 2020</code>, <code>"GREATER_CITIES"</code>,
-<code>"CITY"</code>, <code>"KERN"</code> or <code>"LUZ"</code>.</p></dd>
+<dd><p>A character string specifying the Urban Audit level. Use
+<code>"all"</code> (the default) for the full dataset. Other values depend on the
+release year.</p><ul><li><p>2001 and 2004: <code>"CITY"</code>, <code>"KERN"</code> or <code>"LUZ"</code>.</p></li>
+<li><p>2014, 2018 and 2020: <code>"CITIES"</code>, <code>"FUA"</code> or <code>"GREATER_CITIES"</code>.</p></li>
+<li><p>2021 and 2024: <code>"CITIES"</code> or <code>"FUA"</code>.</p></li>
+</ul></dd>
 
 
 <dt id="arg-ext">ext<a class="anchor" aria-label="anchor" href="#arg-ext"></a></dt>

@@ -109,8 +109,8 @@ unit.](./fig-api-id-1.png)
 NUTS 3 and LAU geometries returned by the GISCO ID service API
 
 You can also query NUTS regions by ID. The service supports identifier
-lookups for other datasets and Geonames name searches, but these lookup
-modes are not exposed by the corresponding **giscoR** functions:
+lookups for other datasets and name searches in GeoNames, but these
+lookup modes are not exposed by the corresponding **giscoR** functions:
 
 ``` r
 
@@ -210,7 +210,9 @@ Use
 for structured or freeform geocoding. Structured searches can match
 approximate spellings. Searches return at most 1,000 addresses. Use
 [`gisco_address_api_bbox()`](https://ropengov.github.io/giscoR/dev/reference/gisco_address_api.md)
-to get a bounding box for the returned address points.
+to get the bounding box of an address component. The example below
+requests the bounding box of Luxembourg City and searches for addresses
+on Rue Alphonse Weicker.
 
 Freeform queries use the `q` argument to search for an address in a
 single string and do not support approximate string matching.
@@ -320,7 +322,7 @@ Use API functions when you need targeted answers:
 
 - Which NUTS region contains this coordinate?
 - Which LAU contains this coordinate?
-- What address is closest to this coordinate?
+- Which addresses are near this coordinate?
 - Which address components are available for a country, province or
   city?
 

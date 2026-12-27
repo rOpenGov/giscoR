@@ -146,13 +146,13 @@ coordinates in the selected coordinate reference system.</p>
 
 <dl><dt id="arg-x-y">x, y<a class="anchor" aria-label="anchor" href="#arg-x-y"></a></dt>
 <dd><p>A character string or numeric value with the coordinates to
-identify, expressed in the CRS selected by <code>epsg</code>. For Geonames, use
+identify, expressed in the CRS selected by <code>epsg</code>. For GeoNames, use
 longitude and latitude in EPSG:4326.</p></dd>
 
 
 <dt id="arg-xmin-ymin-xmax-ymax">xmin, ymin, xmax, ymax<a class="anchor" aria-label="anchor" href="#arg-xmin-ymin-xmax-ymax"></a></dt>
 <dd><p>A character string or numeric value with bounding
-box coordinates in EPSG:4326 to identify geonames within the box. The
+box coordinates in EPSG:4326 to find place names within the box. The
 extent must not exceed five degrees in either dimension.</p></dd>
 
 
@@ -192,16 +192,16 @@ parameter. If <code>NULL</code>, the service uses level <code>3</code> for coord
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> when <code>geometry = FALSE</code>, or an
-<code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object when <code>geometry = TRUE</code>. Geonames always returns
+<code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object when <code>geometry = TRUE</code>. GeoNames always returns
 an <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object. Failed requests return <code>NULL</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The service also supports identifier lookups for other datasets and
-Geonames name searches. These lookup modes are not exposed by the
+name searches in GeoNames. These lookup modes are not exposed by the
 corresponding functions in <a href="https://CRAN.R-project.org/package=giscoR" class="external-link"><span class="pkg">giscoR</span></a>. Only the NUTS function
 supports lookup by ID through <code>nuts_id</code>.</p>
-<p>The available endpoints are:</p><ul><li><p><code>gisco_id_api_geonames()</code>: Get geographic placenames from longitude and
+<p>The available endpoints are:</p><ul><li><p><code>gisco_id_api_geonames()</code>: Get place names from longitude and
 latitude coordinates or a bounding box.</p></li>
 <li><p><code>gisco_id_api_nuts()</code>: Return NUTS regions from coordinates or an ID.</p></li>
 <li><p><code>gisco_id_api_lau()</code>: Return the ID and, optionally, geometry for Local

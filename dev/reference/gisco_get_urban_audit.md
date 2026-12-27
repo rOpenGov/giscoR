@@ -88,10 +88,15 @@ GISCO Urban Audit distribution API:
 
 - level:
 
-  A character string with the Urban Audit level. Possible values are
-  `"all"` (the default), which downloads the full dataset, `"CITIES"`,
-  `"FUA"` and, for versions prior to `year = 2020`, `"GREATER_CITIES"`,
-  `"CITY"`, `"KERN"` or `"LUZ"`.
+  A character string specifying the Urban Audit level. Use `"all"` (the
+  default) for the full dataset. Other values depend on the release
+  year.
+
+  - 2001 and 2004: `"CITY"`, `"KERN"` or `"LUZ"`.
+
+  - 2014, 2018 and 2020: `"CITIES"`, `"FUA"` or `"GREATER_CITIES"`.
+
+  - 2021 and 2024: `"CITIES"` or `"FUA"`.
 
 - ext:
 

@@ -123,9 +123,9 @@ corresponding function to connect it with the downloaded files (see
 
 ## See also
 
-[`gisco_get_metadata()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_metadata.md)
-to inspect available datasets, years and file formats before
-downloading.
+[`gisco_get_cached_db()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_cached_db.md)
+to check dataset IDs, release years and file extensions in the GISCO
+distribution index.
 
 Bulk and single-unit downloads:
 [`gisco_get_unit`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_unit.md)
@@ -168,8 +168,8 @@ invisible(gisco_get_countries(
   year = 2024, ext = "geojson",
   cache_dir = tmp, verbose = TRUE
 ))
-#> ℹ Cache directory is /tmp/Rtmpkf9HBL/testexample/countries.
-#> ✔ File already cached: /tmp/Rtmpkf9HBL/testexample/countries/CNTR_RG_60M_2024_4326.geojson.
+#> ℹ Cache directory is /tmp/RtmpNexL6U/testexample/countries.
+#> ✔ File already cached: /tmp/RtmpNexL6U/testexample/countries/CNTR_RG_60M_2024_4326.geojson.
 
 # The message shows that the file is already cached.
 # }

@@ -102,14 +102,14 @@
 <p><a href="https://ropengov.github.io/giscoR/"><strong>giscoR</strong></a> downloads geospatial datasets from Eurostat’s <a href="https://gisco-services.ec.europa.eu/distribution/v2/" class="external-link">GISCO geodata distribution</a>.</p>
 <p>GISCO provides geospatial data for the European Union, its member states and subnational regions. Its global datasets include country boundaries, labels and coastal lines.</p>
 <p>For compatible administrative and statistical datasets, use 01M or 03M for more detail and 10M, 20M or 60M for broader views. Available coordinate reference systems include <a href="https://epsg.io/4326" class="external-link">EPSG:4326</a>, <a href="https://epsg.io/3035" class="external-link">EPSG:3035</a> and <a href="https://epsg.io/3857" class="external-link">EPSG:3857</a>. Grid, transport and basic service datasets use the formats and coordinate reference systems documented for each dataset.</p>
-<p><strong>giscoR</strong> returns <a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link"><strong>sf</strong> objects</a>. See <a href="https://r-spatial.github.io/sf/" class="external-link uri">https://r-spatial.github.io/sf/</a> for details.</p>
+<p>Spatial downloads such as <code><a href="../reference/gisco_get_countries.html">gisco_get_countries()</a></code> return <a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link"><strong>sf</strong> objects</a>. See <a href="https://r-spatial.github.io/sf/" class="external-link uri">https://r-spatial.github.io/sf/</a> for details.</p>
 </section><section class="section level2"><h2 id="caching">Caching<a class="anchor" aria-label="anchor" href="#caching"></a>
 </h2>
 <p><strong>giscoR</strong> supports caching downloaded datasets. Set the cache directory with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gisco_set_cache_dir.html">gisco_set_cache_dir</a></span><span class="op">(</span><span class="st">"./path/to/location"</span><span class="op">)</span></span></code></pre></div>
 <p>With caching enabled, <strong>giscoR</strong> downloads files missing from the cache and reuses them on subsequent requests.</p>
-<p>If downloading fails, you can manually download the file from the <a href="https://gisco-services.ec.europa.eu/distribution/v2/" class="external-link">GISCO geodata distribution</a> and place it in your local cache directory.</p>
+<p>If a download fails, run the function with <code>verbose = TRUE</code> to find the cache subdirectory for the dataset. Download the file from the <a href="https://gisco-services.ec.europa.eu/distribution/v2/" class="external-link">GISCO geodata distribution</a> and save it in that subdirectory under its original name.</p>
 </section><section class="section level2"><h2 id="downloading-data">Downloading data<a class="anchor" aria-label="anchor" href="#downloading-data"></a>
 </h2>
 <p>Review the following attribution and licensing requirements before using GISCO data:</p>

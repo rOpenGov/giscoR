@@ -11,7 +11,9 @@ gisco_check_access()
 
 ## Value
 
-A logical.
+`TRUE` if the request succeeds or `FALSE` if it fails or is skipped. By
+default, noninteractive sessions skip the check. Set `NOT_CRAN` to
+`"true"` to enable it in these sessions.
 
 ## Examples
 

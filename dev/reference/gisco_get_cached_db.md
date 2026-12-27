@@ -27,10 +27,10 @@ A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) or
 
 ## Details
 
-The cached database is stored in the
-[giscoR](https://CRAN.R-project.org/package=giscoR) cache path. See
+By default, the database is cached in a temporary directory. To reuse it
+across R sessions, call
 [`gisco_set_cache_dir()`](https://ropengov.github.io/giscoR/dev/reference/gisco_set_cache_dir.md)
-for details. The cached database is used in subsequent R sessions.
+with an explicit path and `install = TRUE`.
 
 On new GISCO data releases, you can access the updated data by
 refreshing the cached database without waiting for a new version of

@@ -79,9 +79,9 @@ with the most recent information from the GISCO geodata distribution.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The cached database is stored in the <a href="https://CRAN.R-project.org/package=giscoR" class="external-link"><span class="pkg">giscoR</span></a> cache path. See
-<code><a href="gisco_set_cache_dir.html">gisco_set_cache_dir()</a></code> for details. The cached database is used in
-subsequent <span style="R">R</span> sessions.</p>
+    <p>By default, the database is cached in a temporary directory. To reuse it
+across <span style="R">R</span> sessions, call <code><a href="gisco_set_cache_dir.html">gisco_set_cache_dir()</a></code> with an explicit path and
+<code>install = TRUE</code>.</p>
 <p>On new GISCO data releases, you can access the updated data by refreshing
 the cached database without waiting for a new version of
 <a href="https://CRAN.R-project.org/package=giscoR" class="external-link"><span class="pkg">giscoR</span></a>.</p>

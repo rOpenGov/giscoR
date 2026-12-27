@@ -20,7 +20,9 @@ coordinate reference systems include [EPSG:4326](https://epsg.io/4326),
 Grid, transport and basic service datasets use the formats and
 coordinate reference systems documented for each dataset.
 
-**giscoR** returns [**sf**
+Spatial downloads such as
+[`gisco_get_countries()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_countries.md)
+return [**sf**
 objects](https://r-spatial.github.io/sf/reference/sf.html). See
 <https://r-spatial.github.io/sf/> for details.
 
@@ -37,10 +39,11 @@ gisco_set_cache_dir("./path/to/location")
 With caching enabled, **giscoR** downloads files missing from the cache
 and reuses them on subsequent requests.
 
-If downloading fails, you can manually download the file from the [GISCO
+If a download fails, run the function with `verbose = TRUE` to find the
+cache subdirectory for the dataset. Download the file from the [GISCO
 geodata
 distribution](https://gisco-services.ec.europa.eu/distribution/v2/) and
-place it in your local cache directory.
+save it in that subdirectory under its original name.
 
 ## Downloading data
 

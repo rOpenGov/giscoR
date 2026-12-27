@@ -96,18 +96,8 @@ All source files are `.geojson` files.
 
 - resolution:
 
-  A character string or numeric value with the geospatial data
-  resolution. One of:
-
-  - `"60"`: 1:60 million.
-
-  - `"20"`: 1:20 million.
-
-  - `"10"`: 1:10 million.
-
-  - `"03"`: 1:3 million.
-
-  - `"01"`: 1:1 million.
+  The map scale denominator in millions. Use `1`, `3`, `10`, `20` or
+  `60` as a number or a string without leading zeros.
 
 - spatialtype:
 

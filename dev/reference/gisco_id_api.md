@@ -88,13 +88,13 @@ gisco_id_api_census_grid(
 - x, y:
 
   A character string or numeric value with the coordinates to identify,
-  expressed in the CRS selected by `epsg`. For Geonames, use longitude
+  expressed in the CRS selected by `epsg`. For GeoNames, use longitude
   and latitude in EPSG:4326.
 
 - xmin, ymin, xmax, ymax:
 
   A character string or numeric value with bounding box coordinates in
-  EPSG:4326 to identify geonames within the box. The extent must not
+  EPSG:4326 to find place names within the box. The extent must not
   exceed five degrees in either dimension.
 
 - verbose:
@@ -136,22 +136,22 @@ gisco_id_api_census_grid(
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
 when `geometry = FALSE`, or an
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object when
-`geometry = TRUE`. Geonames always returns an
+`geometry = TRUE`. GeoNames always returns an
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object. Failed
 requests return `NULL`.
 
 ## Details
 
-The service also supports identifier lookups for other datasets and
-Geonames name searches. These lookup modes are not exposed by the
+The service also supports identifier lookups for other datasets and name
+searches in GeoNames. These lookup modes are not exposed by the
 corresponding functions in
 [giscoR](https://CRAN.R-project.org/package=giscoR). Only the NUTS
 function supports lookup by ID through `nuts_id`.
 
 The available endpoints are:
 
-- `gisco_id_api_geonames()`: Get geographic placenames from longitude
-  and latitude coordinates or a bounding box.
+- `gisco_id_api_geonames()`: Get place names from longitude and latitude
+  coordinates or a bounding box.
 
 - `gisco_id_api_nuts()`: Return NUTS regions from coordinates or an ID.
 

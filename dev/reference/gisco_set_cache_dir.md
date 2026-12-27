@@ -33,8 +33,8 @@ gisco_detect_cache_dir()
 - install:
 
   If `TRUE`, install the cache path on your local machine for use in
-  future sessions. Defaults to `FALSE`. If `cache_dir` is `FALSE`,
-  `install` is automatically set to `FALSE`.
+  future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`, the
+  function uses a temporary directory and sets `install` to `FALSE`.
 
 - verbose:
 
@@ -92,10 +92,9 @@ implements the following caching options:
 Sometimes cached files may be corrupt. In that case, try downloading the
 data by setting `update_cache = TRUE` in the corresponding function.
 
-If you experience a download problem, try to download the corresponding
-file by another method and save it in your `cache_dir`. Use
-`verbose = TRUE` to debug the API query and `gisco_detect_cache_dir()`
-to identify your cached path.
+If a download fails, run the function with `verbose = TRUE` to find the
+cache subdirectory for the dataset. Download the file manually and save
+it in that subdirectory under its original name.
 
 ## See also
 
@@ -111,29 +110,29 @@ Cache management utilities:
 # Do not run this. It modifies your current state.
 # \dontrun{
 my_cache <- gisco_detect_cache_dir()
-#> ℹ /tmp/Rtmpkf9HBL/giscoR
+#> ℹ /tmp/RtmpNexL6U/giscoR
 
 # Set an example cache.
 ex <- file.path(tempdir(), "example", "cachenew")
 gisco_set_cache_dir(ex)
-#> ℹ giscoR cache directory is /tmp/Rtmpkf9HBL/example/cachenew.
+#> ℹ giscoR cache directory is /tmp/RtmpNexL6U/example/cachenew.
 #> ℹ To install your `cache_dir` path for future sessions, run this function with `install` = TRUE.
 
 gisco_detect_cache_dir()
-#> ℹ /tmp/Rtmpkf9HBL/example/cachenew
-#> [1] "/tmp/Rtmpkf9HBL/example/cachenew"
+#> ℹ /tmp/RtmpNexL6U/example/cachenew
+#> [1] "/tmp/RtmpNexL6U/example/cachenew"
 
 # Restore the initial cache.
 gisco_set_cache_dir(my_cache)
-#> ℹ giscoR cache directory is /tmp/Rtmpkf9HBL/giscoR.
+#> ℹ giscoR cache directory is /tmp/RtmpNexL6U/giscoR.
 #> ℹ To install your `cache_dir` path for future sessions, run this function with `install` = TRUE.
 identical(my_cache, gisco_detect_cache_dir())
-#> ℹ /tmp/Rtmpkf9HBL/giscoR
+#> ℹ /tmp/RtmpNexL6U/giscoR
 #> [1] TRUE
 # }
 
 
 gisco_detect_cache_dir()
-#> ℹ /tmp/Rtmpkf9HBL/giscoR
-#> [1] "/tmp/Rtmpkf9HBL/giscoR"
+#> ℹ /tmp/RtmpNexL6U/giscoR
+#> [1] "/tmp/RtmpNexL6U/giscoR"
 ```
