@@ -51,20 +51,16 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- ropengov
-- r
-- spatial
-- api-wrapper
-- rstats
-- r-package
+- api
+- cran
 - eurostat
 - gisco
-- thematic-maps
-- eurostat-data
-- cran
-- ggplot2
-- gis
-- cran-r
+- maps
+- r
+- r-package
+- ropengov
+- rstats
+- spatial
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'
