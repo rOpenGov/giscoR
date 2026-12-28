@@ -2,13 +2,13 @@
 
 ## giscoR (development version)
 
-- `gisco_db` includes GISCO catalog metadata as of December 24, 2026,
-  including the 2027 country and NUTS datasets.
-- Fix country filtering across datasets with inconsistent country codes
-  (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE`
+- Country filters now work across datasets with inconsistent country
+  codes (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE`
   column in the 2001 countries dataset
   ([@charlescoverdale](https://github.com/charlescoverdale),
   [\#144](https://github.com/rOpenGov/giscoR/issues/144)).
+- `gisco_db` includes GISCO catalog metadata as of December 24, 2026,
+  including the 2027 country and NUTS datasets.
 - [`gisco_get_unit_country()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_unit.md)
   now correctly retrieves the United Kingdom and Kosovo for the 2006
   release ([@charlescoverdale](https://github.com/charlescoverdale),
@@ -315,7 +315,7 @@ CRAN release: 2024-07-06
 - Review failing examples.
 - Update
   [`?gisco_db`](https://ropengov.github.io/giscoR/dev/reference/gisco_db.md).
-- Use CRAN DOI.
+- Use **CRAN** DOI.
 - [`gisco_get_education()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_education.md)
   fixes API entry points.
 
@@ -341,7 +341,7 @@ CRAN release: 2024-05-29
 CRAN release: 2024-03-27
 
 - Rebuild datasets.
-- Update documentation to avoid CRAN warnings
+- Update documentation to avoid **CRAN** warnings
   ([\#81](https://github.com/rOpenGov/giscoR/issues/81)).
 
 ## giscoR 0.4.1
@@ -358,7 +358,7 @@ CRAN release: 2024-03-15
 
 CRAN release: 2023-10-30
 
-- Update CRAN examples.
+- Update **CRAN** examples.
 - Add **httr** dependency.
 - [`gisco_get_nuts()`](https://ropengov.github.io/giscoR/dev/reference/gisco_get_nuts.md)
   adds the `geo` column
@@ -370,7 +370,7 @@ CRAN release: 2023-06-30
 
 - Improve error handling so functions return an informative message and
   `NULL`.
-- Review examples for CRAN issues.
+- Review examples for **CRAN** issues.
 - [`gisco_detect_cache_dir()`](https://ropengov.github.io/giscoR/dev/reference/gisco_set_cache_dir.md)
   is added.
 
@@ -391,7 +391,7 @@ CRAN release: 2023-02-16
 
 CRAN release: 2022-08-13
 
-- Fix CRAN-requested HTML5 issues.
+- Fix **CRAN**-requested HTML5 issues.
 
 ## giscoR 0.3.1
 
@@ -451,9 +451,9 @@ CRAN release: 2020-11-23
 
 ## giscoR 0.2.1
 
-- Fix CRAN checks.
+- Fix **CRAN** checks.
 - Improve documentation.
-- Remove CRAN notes.
+- Remove **CRAN** notes.
 
 ## giscoR 0.2.0
 

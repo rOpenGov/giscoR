@@ -15,7 +15,7 @@ With your **reprex** ready, decide [where to
 ask](https://www.tidyverse.org/help/#where-to-ask).
 
 - For questions, start with [**Posit
-  Community**](https://community.rstudio.com/) or [**Stack
+  Community**](https://forum.posit.co/) or [**Stack
   Overflow**](https://stackoverflow.com/), where more people can help.
 - For bugs, [file an
   issue](https://github.com/rOpenGov/giscoR/issues/new).
@@ -27,7 +27,7 @@ requests](https://github.com/rOpenGov/giscoR/issues) to make sure the
 bug has not already been reported or fixed in the development version.
 By default, the search is pre-populated with `is:issue is:open`. You can
 [edit the
-qualifiers](https://help.github.com/articles/searching-issues-and-pull-requests/)
+qualifiers](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests)
 as needed, for example, `is:pr` or `is:closed`. Remove `is:open` to
 search all issues in the repository, whether open or closed.
 

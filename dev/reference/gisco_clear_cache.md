@@ -49,7 +49,7 @@ Cache management utilities:
 # Do not run this. It modifies your current state.
 # \dontrun{
 my_cache <- gisco_detect_cache_dir()
-#> ℹ /tmp/RtmpqjdDqw/giscoR
+#> ℹ /tmp/Rtmpd6BsWX/giscoR
 
 # Set an example cache.
 ex <- file.path(tempdir(), "example", "cache")
@@ -57,13 +57,13 @@ gisco_set_cache_dir(ex, verbose = FALSE)
 
 # Restore the initial cache.
 gisco_clear_cache(verbose = TRUE)
-#> ! Deleted giscoR data: /tmp/RtmpqjdDqw/example/cache (0 bytes).
+#> ! Deleted giscoR data: /tmp/Rtmpd6BsWX/example/cache (0 bytes).
 
 gisco_set_cache_dir(my_cache)
-#> ℹ giscoR cache directory is /tmp/RtmpqjdDqw/giscoR.
+#> ℹ giscoR cache directory is /tmp/Rtmpd6BsWX/giscoR.
 #> ℹ To install your `cache_dir` path for future sessions, run this function with `install` = TRUE.
 identical(my_cache, gisco_detect_cache_dir())
-#> ℹ /tmp/RtmpqjdDqw/giscoR
+#> ℹ /tmp/Rtmpd6BsWX/giscoR
 #> [1] TRUE
 # }
 ```
