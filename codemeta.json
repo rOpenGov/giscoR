@@ -271,7 +271,7 @@
   "applicationCategory": "cartography",
   "isPartOf": "https://ropengov.org/",
   "keywords": ["api", "cran", "eurostat", "gisco", "maps", "r", "r-package", "ropengov", "rstats", "spatial"],
-  "fileSize": "2329.272KB",
+  "fileSize": "2329.27KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
