@@ -1,5 +1,11 @@
 url: https://ropengov.github.io/giscoR/
 
+development:
+  mode: auto
+
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   package: rogtemplate
@@ -14,20 +20,6 @@ figures:
   dpi: 300
   fig.retina: 2
 
-development:
-  mode: auto
-
-authors:
-  Diego Hernangómez:
-    href: https://dieghernan.github.io/
-  EuroGeographics:
-    href: https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units
-  Eurostat:
-    href: https://ec.europa.eu/eurostat
-
-repo:
-  branch: main
-
 home:
   title: giscoR | Download Eurostat GISCO geospatial data
   description: >
@@ -36,21 +28,13 @@ home:
     distribution. It also provides lightweight GISCO datasets that can be used
     without additional downloads.
 
-articles:
-- title: Get started
-  desc: >
-    Learn the main **giscoR** workflow for downloading GISCO geospatial data,
-    caching files and creating maps with **sf** objects.
-  navbar: ~
-  contents:
-  - giscoR
-- title: Guides
-  desc: >
-    Use focused guides for GISCO services that complement the main download
-    functions.
-  navbar: Guides
-  contents:
-  - apis
+authors:
+  Diego Hernangómez:
+    href: https://dieghernan.github.io/
+  EuroGeographics:
+    href: https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units
+  Eurostat:
+    href: https://ec.europa.eu/eurostat
 
 reference:
 - title: GISCO geodata distribution
@@ -124,3 +108,19 @@ reference:
   desc: Package overview and metadata.
 - contents:
   - giscoR-package
+
+articles:
+- title: Get started
+  desc: >
+    Learn the main **giscoR** workflow for downloading GISCO geospatial data,
+    caching files and creating maps with **sf** objects.
+  navbar: ~
+  contents:
+  - giscoR
+- title: Guides
+  desc: >
+    Use focused guides for GISCO services that complement the main download
+    functions.
+  navbar: Guides
+  contents:
+  - apis

@@ -1,4 +1,6 @@
-linters: linters_with_defaults() # see vignette("lintr")
+linters: linters_with_defaults(
+    pipe_consistency_linter("|>")
+  ) # see vignette("lintr")
 encoding: "UTF-8"
 exclusions: list(
       "data-raw",
