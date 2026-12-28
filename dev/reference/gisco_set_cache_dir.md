@@ -110,29 +110,29 @@ Cache management utilities:
 # Do not run this. It modifies your current state.
 # \dontrun{
 my_cache <- gisco_detect_cache_dir()
-#> ℹ /tmp/RtmpoUGvbY/giscoR
+#> ℹ /tmp/RtmphppK1B/giscoR
 
 # Set an example cache.
 ex <- file.path(tempdir(), "example", "cachenew")
 gisco_set_cache_dir(ex)
-#> ℹ giscoR cache directory is /tmp/RtmpoUGvbY/example/cachenew.
+#> ℹ giscoR cache directory is /tmp/RtmphppK1B/example/cachenew.
 #> ℹ To install your `cache_dir` path for future sessions, run this function with `install` = TRUE.
 
 gisco_detect_cache_dir()
-#> ℹ /tmp/RtmpoUGvbY/example/cachenew
-#> [1] "/tmp/RtmpoUGvbY/example/cachenew"
+#> ℹ /tmp/RtmphppK1B/example/cachenew
+#> [1] "/tmp/RtmphppK1B/example/cachenew"
 
 # Restore the initial cache.
 gisco_set_cache_dir(my_cache)
-#> ℹ giscoR cache directory is /tmp/RtmpoUGvbY/giscoR.
+#> ℹ giscoR cache directory is /tmp/RtmphppK1B/giscoR.
 #> ℹ To install your `cache_dir` path for future sessions, run this function with `install` = TRUE.
 identical(my_cache, gisco_detect_cache_dir())
-#> ℹ /tmp/RtmpoUGvbY/giscoR
+#> ℹ /tmp/RtmphppK1B/giscoR
 #> [1] TRUE
 # }
 
 
 gisco_detect_cache_dir()
-#> ℹ /tmp/RtmpoUGvbY/giscoR
-#> [1] "/tmp/RtmpoUGvbY/giscoR"
+#> ℹ /tmp/RtmphppK1B/giscoR
+#> [1] "/tmp/RtmphppK1B/giscoR"
 ```
