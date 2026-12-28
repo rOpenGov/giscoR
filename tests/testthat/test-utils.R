@@ -21,6 +21,9 @@ test_that("Message helper emits each supported message type", {
   expect_snapshot(make_msg("danger", TRUE, "OOPS!", "I did it again :("))
 
   expect_snapshot(make_msg("success", TRUE, "Hooray!", "5/5 ;)"))
+
+  # Unknown types fall back to a generic message.
+  expect_snapshot(make_msg("other", TRUE, "I am a fallback."))
 })
 
 test_that("Argument matcher reports exact and invalid values", {

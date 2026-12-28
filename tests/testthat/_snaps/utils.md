@@ -33,6 +33,13 @@
     Message
       v Hooray! 5/5 ;)
 
+---
+
+    Code
+      make_msg("other", TRUE, "I am a fallback.")
+    Message
+      > I am a fallback.
+
 # Argument matcher reports exact and invalid values
 
     Code
