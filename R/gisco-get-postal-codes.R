@@ -8,18 +8,7 @@
 #' part of the Tercet Regulation (EU) 2017/2391.
 #'
 #' @rdname gisco_get_postal_codes
-#' @family admin
 #'
-#' @inheritParams gisco_get_countries
-#' @param year A character string or numeric value with the release year of the
-#'   file. One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("postal_codes",
-#'   "year",TRUE)}.
-#' @param ext A character string with the extension of the file (default
-#'   `"gpkg"`). One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("postal_codes",
-#'   "ext",TRUE)}.
-#' @inherit gisco_get_countries return
 #' @details
 #' The GISCO distribution API provides postal code releases for 2025, 2024 and
 #' 2020. The 2025 release has a reference date of 1 January 2025.
@@ -46,6 +35,17 @@
 #' organizations, are not included. The dataset may omit or incorrectly locate
 #' postal codes because the source data vary considerably among countries.
 #'
+#' @inheritParams gisco_get_countries
+#' @param year A character string or numeric value with the release year of the
+#'   file. One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("postal_codes",
+#'   "year",TRUE)}.
+#' @param ext A character string with the extension of the file (default
+#'   `"gpkg"`). One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("postal_codes",
+#'   "ext",TRUE)}.
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' GISCO administrative units:
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>.
@@ -55,6 +55,7 @@
 #' @seealso
 #' See [gisco_bulk_download()] to perform a bulk download of datasets.
 #'
+#' @family admin
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

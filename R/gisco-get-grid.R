@@ -5,14 +5,6 @@
 #' at resolutions from 1 km to 100 km. Population figures are available for
 #' selected reference years.
 #'
-#' @family grids
-#' @inheritParams gisco_get_countries
-#' @param resolution The grid cell width in kilometers. Available values are
-#'   `"1"`, `"2"`, `"5"`, `"10"`, `"20"`, `"50"` and `"100"`. See
-#'   **Details**.
-#' @param spatialtype A character string selecting `"REGION"` or `"POINT"`.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' [gisco_get_grid()] downloads the GeoPackage representation of the grid as
 #' polygon cells (`spatialtype = "REGION"`) or cell-center points
@@ -34,9 +26,18 @@
 #' copyright provisions. Review the licensing table and metadata on the
 #' official grid page before redistributing or publishing the data.
 #'
+#' @inheritParams gisco_get_countries
+#' @param resolution The grid cell width in kilometers. Available values are
+#'   `"1"`, `"2"`, `"5"`, `"10"`, `"20"`, `"50"` and `"100"`. See
+#'   **Details**.
+#' @param spatialtype A character string selecting `"REGION"` or `"POINT"`.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/grids>.
 #'
+#' @family grids
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

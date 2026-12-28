@@ -5,9 +5,7 @@
 #'
 #' @name gisco_db
 #' @docType data
-#' @family datasets
-#' @family database
-#' @keywords datasets
+#'
 #' @format
 #' A [tibble][tibble::tbl_df] with
 #' `r prettyNum(nrow(giscoR::gisco_db), big.mark = ",")` rows.
@@ -21,6 +19,10 @@
 #' @source GISCO geodata distribution `datasets.json`.
 #'
 #' @seealso [gisco_get_metadata()] and [gisco_get_cached_db()].
+#'
+#' @family datasets
+#' @family database
+#' @keywords datasets
 #' @encoding UTF-8
 #'
 #' @examplesIf requireNamespace("dplyr", quietly = TRUE)
@@ -36,8 +38,7 @@ NULL
 #'
 #' @name gisco_countries_2024
 #' @docType data
-#' @family datasets
-#' @keywords datasets
+#'
 #' @format
 #' An [`sf`][sf::st_sf] object with `MULTIPOLYGON` geometries at 1:20 million
 #' scale in [EPSG:4326](https://epsg.io/4326). It has
@@ -74,6 +75,8 @@ NULL
 #' ```
 #' @seealso [gisco_get_countries()]
 #'
+#' @family datasets
+#' @keywords datasets
 #' @encoding UTF-8
 #'
 #' @examples
@@ -94,8 +97,7 @@ NULL
 #'
 #' @name gisco_countrycode
 #' @docType data
-#' @family datasets
-#' @keywords datasets
+#'
 #' @format
 #' A [tibble][tibble::tbl_df] with
 #' `r prettyNum(nrow(giscoR::gisco_countrycode), big.mark = ",")` rows and 13
@@ -134,6 +136,8 @@ NULL
 #'
 #' ```
 #'
+#' @family datasets
+#' @keywords datasets
 #' @encoding UTF-8
 #'
 #' @examplesIf requireNamespace("dplyr", quietly = TRUE)
@@ -148,8 +152,7 @@ NULL
 #'
 #' @name gisco_coastal_lines
 #' @docType data
-#' @family datasets
-#' @keywords datasets
+#'
 #' @format
 #' An [`sf`][sf::st_sf] object with `POLYGON` geometries at 1:20 million
 #' scale in [EPSG:4326](https://epsg.io/4326).
@@ -168,6 +171,8 @@ NULL
 #'
 #' @seealso [gisco_get_coastal_lines()]
 #'
+#' @family datasets
+#' @keywords datasets
 #' @encoding UTF-8
 #'
 #' @examples
@@ -185,8 +190,7 @@ NULL
 #'
 #' @name gisco_nuts_2024
 #' @docType data
-#' @family datasets
-#' @keywords datasets
+#'
 #' @format
 #' An [`sf`][sf::st_sf] object with `MULTIPOLYGON` geometries at 1:20 million
 #' scale in [EPSG:4326](https://epsg.io/4326). It has
@@ -255,6 +259,8 @@ NULL
 #'
 #' @seealso [gisco_get_nuts()]
 #'
+#' @family datasets
+#' @keywords datasets
 #' @encoding UTF-8
 #'
 #' @examples

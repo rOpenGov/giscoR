@@ -4,12 +4,6 @@
 #' This dataset includes port locations worldwide. The ports are identified
 #' following the UN LOCODE list.
 #'
-#' @family transport
-#' @inheritParams gisco_get_countries
-#' @param year The release year as a character string or numeric value. Choose
-#'   2013 or 2009.
-#'
-#' @inherit gisco_get_airports return
 #' @details
 #' The returned object is transformed to [EPSG:4326](https://epsg.io/4326).
 #'
@@ -18,6 +12,14 @@
 #'
 #' @inheritSection gisco_get_airports Copyright
 #' @inherit gisco_get_airports source
+#'
+#' @inheritParams gisco_get_countries
+#' @param year The release year as a character string or numeric value. Choose
+#'   2013 or 2009.
+#'
+#' @inherit gisco_get_airports return
+#'
+#' @family transport
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

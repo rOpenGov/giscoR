@@ -2,14 +2,6 @@
 #'
 #' This dataset provides 2011 census units as region or point geometries.
 #'
-#' @family stats
-#' @inheritParams gisco_get_countries
-#' @param year The release year as a character string or numeric value. The
-#'   available year is 2011.
-#' @param spatialtype The type of geometry to return. Use `"PT"` for points or
-#'   `"RG"` for regions (polygons or multipolygons).
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' # Copyright
 #'
@@ -17,6 +9,15 @@
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
 #'
 #' @inheritSection gisco_get_countries Note
+#'
+#' @inheritParams gisco_get_countries
+#' @param year The release year as a character string or numeric value. The
+#'   available year is 2011.
+#' @param spatialtype The type of geometry to return. Use `"PT"` for points or
+#'   `"RG"` for regions (polygons or multipolygons).
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/census>.
 #'
@@ -24,6 +25,7 @@
 #'
 #' See [gisco_id_api_census_grid()] to download via the GISCO ID service API.
 #'
+#' @family stats
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

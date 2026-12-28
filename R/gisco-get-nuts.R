@@ -19,29 +19,6 @@
 #' all countries at the requested NUTS level or levels. To download single-unit
 #' NUTS files, use [gisco_get_unit_nuts()].
 #'
-#' @family stats
-#' @inheritParams gisco_get_countries
-#' @param year A character string or numeric value with the release year of the
-#'   file. One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("nuts",
-#'   "year",TRUE)}.
-#' @param spatialtype A character string with the type of geometry to return.
-#'   Available values are:
-#' - `"RG"`: Regions - `MULTIPOLYGON/POLYGON` object.
-#' - `"LB"`: Labels - `POINT` object.
-#' - `"BN"`: Boundaries - `LINESTRING` object.
-#'
-#'   Arguments `country`, `nuts_level` and `nuts_id` are only applied when
-#'   `spatialtype` is `"RG"` or `"LB"`.
-#' @param nuts_level A character string with the NUTS level. One of `0`,
-#'   `1`, `2`, `3` or `all` for all levels.
-#' @param nuts_id An optional character vector of NUTS IDs.
-#' @param ext A character string with the extension of the file (default
-#'   `"gpkg"`). One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("nuts",
-#'   "ext",TRUE)}.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' The NUTS nomenclature is a hierarchical classification of statistical
 #' regions and subdivides the EU economic territory into regions of three
@@ -66,6 +43,30 @@
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
 #'
 #' @inheritSection gisco_get_countries Note
+#'
+#' @inheritParams gisco_get_countries
+#' @param year A character string or numeric value with the release year of the
+#'   file. One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("nuts",
+#'   "year",TRUE)}.
+#' @param spatialtype A character string with the type of geometry to return.
+#'   Available values are:
+#' - `"RG"`: Regions - `MULTIPOLYGON/POLYGON` object.
+#' - `"LB"`: Labels - `POINT` object.
+#' - `"BN"`: Boundaries - `LINESTRING` object.
+#'
+#'   Arguments `country`, `nuts_level` and `nuts_id` are only applied when
+#'   `spatialtype` is `"RG"` or `"LB"`.
+#' @param nuts_level A character string with the NUTS level. One of `0`,
+#'   `1`, `2`, `3` or `all` for all levels.
+#' @param nuts_id An optional character vector of NUTS IDs.
+#' @param ext A character string with the extension of the file (default
+#'   `"gpkg"`). One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("nuts",
+#'   "ext",TRUE)}.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' GISCO NUTS distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/nuts/>.
@@ -78,6 +79,7 @@
 #'
 #' See [gisco_id_api_nuts()] to download via the GISCO ID service API.
 #'
+#' @family stats
 #' @encoding UTF-8
 #' @export
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)

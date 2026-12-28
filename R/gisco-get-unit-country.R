@@ -11,18 +11,7 @@
 #'
 #' @name gisco_get_unit
 #' @rdname gisco_get_unit
-#' @family downloads
-#' @inheritParams gisco_get_countries
-#' @param resolution The map scale denominator in millions. Use `1`, `3`, `10`,
-#'   `20` or `60` as a number or a string without leading zeros.
-#' @param unit A character vector of unit IDs to download. See **Details**.
-#' @param year A character string or numeric value with the release year of the
-#'   file.
-#' @param spatialtype A character string giving the geometry type. Use `"RG"`
-#'   for regions (polygons or multipolygons) or `"LB"` for labels (points).
 #'
-#' @return An [`sf`][sf::st_sf] object with the units that could be read, or
-#'   `NULL` if none could be read.
 #' @details
 #' Check the available `unit` IDs for the required argument combination with
 #' [gisco_get_metadata()].
@@ -37,6 +26,19 @@
 #'   <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
 #'
 #' @inheritSection gisco_get_countries Note
+#'
+#' @inheritParams gisco_get_countries
+#' @param resolution The map scale denominator in millions. Use `1`, `3`, `10`,
+#'   `20` or `60` as a number or a string without leading zeros.
+#' @param unit A character vector of unit IDs to download. See **Details**.
+#' @param year A character string or numeric value with the release year of the
+#'   file.
+#' @param spatialtype A character string giving the geometry type. Use `"RG"`
+#'   for regions (polygons or multipolygons) or `"LB"` for labels (points).
+#'
+#' @return An [`sf`][sf::st_sf] object with the units that could be read, or
+#'   `NULL` if none could be read.
+#'
 #' @source
 #' GISCO countries distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/countries/>.
@@ -55,6 +57,7 @@
 #'
 #' See [gisco_id_api] to download via the GISCO ID service API.
 #'
+#' @family downloads
 #' @encoding UTF-8
 #' @export
 #'

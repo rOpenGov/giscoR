@@ -17,7 +17,15 @@
 #' @name gisco_address_api
 #' @rdname gisco_address_api
 #' @aliases gisco_addressapi
-#' @family api
+#'
+#' @details
+#'
+#' For `gisco_address_api_most_populated_cell()`, supply a non-empty string
+#' for `province` or `city`. If both are supplied, the search is restricted
+#' to the city within the province.
+#'
+#' ```{r child = "man/chunks/address_api.Rmd"}
+#' ```
 #'
 #' @inheritParams gisco_get_countries verbose
 #' @param country A country code (`country = "LU"`).
@@ -51,15 +59,6 @@
 #' request fails. Its numeric `X` and `Y` columns preserve the API coordinates,
 #' whose CRS is not specified in the API documentation.
 #'
-#' @details
-#'
-#' For `gisco_address_api_most_populated_cell()`, supply a non-empty string
-#' for `province` or `city`. If both are supplied, the search is restricted
-#' to the city within the province.
-#'
-#' ```{r child = "man/chunks/address_api.Rmd"}
-#' ```
-#'
 #' @source
 #' <https://gisco-services.ec.europa.eu/addressapi/docs/screen/home>.
 #'
@@ -69,6 +68,7 @@
 #' See the GISCO Address API documentation at
 #' <https://gisco-services.ec.europa.eu/addressapi/docs/screen/home>.
 #'
+#' @family api
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

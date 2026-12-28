@@ -4,7 +4,25 @@
 #' Download zipped data from GISCO to the [`cache_dir`][gisco_set_cache_dir()]
 #' and extract the relevant files.
 #'
-#' @family downloads
+#' @details
+#' Some arguments only apply to a specific value of `id`. For example,
+#' `resolution` is ignored for values `"communes"`, `"lau"`,
+#' `"urban_audit"` and `"postal_codes"`.
+#'
+#' See available years in the corresponding functions:
+#' - [gisco_get_countries()].
+#' - [gisco_get_coastal_lines()].
+#' - [gisco_get_communes()].
+#' - [gisco_get_lau()].
+#' - [gisco_get_nuts()].
+#' - [gisco_get_urban_audit()].
+#' - [gisco_get_postal_codes()].
+#'
+#' The usual extensions used across \CRANpkg{giscoR} are `"gpkg"` and `"shp"`,
+#' but other formats are already available on GISCO. After a bulk download, you
+#' may need to adjust the default `ext` value in the corresponding function
+#' to connect it with the downloaded files (see **Examples**).
+#'
 #' @inheritParams gisco_get_countries
 #' @param year The release year as a character string or numeric value. See
 #'   **Details**.
@@ -28,30 +46,12 @@
 #' A character vector of the extracted file paths, returned invisibly. If the
 #' download fails, returns `NULL`.
 #'
-#' @details
-#' Some arguments only apply to a specific value of `id`. For example,
-#' `resolution` is ignored for values `"communes"`, `"lau"`,
-#' `"urban_audit"` and `"postal_codes"`.
-#'
-#' See available years in the corresponding functions:
-#' - [gisco_get_countries()].
-#' - [gisco_get_coastal_lines()].
-#' - [gisco_get_communes()].
-#' - [gisco_get_lau()].
-#' - [gisco_get_nuts()].
-#' - [gisco_get_urban_audit()].
-#' - [gisco_get_postal_codes()].
-#'
-#' The usual extensions used across \CRANpkg{giscoR} are `"gpkg"` and `"shp"`,
-#' but other formats are already available on GISCO. After a bulk download, you
-#' may need to adjust the default `ext` value in the corresponding function
-#' to connect it with the downloaded files (see **Examples**).
-#'
 #' @source <https://gisco-services.ec.europa.eu/distribution/v2/>.
 #'
 #' @seealso [gisco_get_cached_db()] to check dataset IDs, release years and
 #'   file extensions in the GISCO distribution index.
 #'
+#' @family downloads
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

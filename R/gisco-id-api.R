@@ -11,32 +11,6 @@
 #'
 #' @name gisco_id_api
 #' @rdname gisco_id_api
-#' @family api
-#' @inheritParams gisco_get_countries verbose
-#' @param x,y A character string or numeric value with the coordinates to
-#'   identify, expressed in the CRS selected by `epsg`. For GeoNames, use
-#'   longitude and latitude in EPSG:4326.
-#' @param xmin,ymin,xmax,ymax A character string or numeric value with bounding
-#'   box coordinates in EPSG:4326 to find place names within the box. The
-#'   extent must not exceed five degrees in either dimension.
-#' @param nuts_id A character string with the NUTS ID code.
-#' @param epsg A character string or numeric value with the EPSG code for the
-#'   coordinate reference system of the input coordinates and returned
-#'   geometry. One of `4326`, `4258` or `3035`. This argument is sent as the
-#'   API's `proj` parameter.
-#' @param geometry A logical value indicating whether to return geometry. If
-#'   `TRUE`, an [`sf`][sf::st_sf] object is returned. If `FALSE`, a
-#'   [tibble][tibble::tbl_df] is returned.
-#' @param year A character string or numeric value with the dataset year.
-#'   See **Supported dataset years** for the values accepted by each endpoint.
-#' @param nuts_level A character string or numeric value with the NUTS level.
-#'   One of `0`, `1`, `2` or `3`. This argument is sent as the API's `level`
-#'   parameter. If `NULL`, the service uses level `3` for coordinate lookups.
-#'
-#' @return
-#' A [tibble][tibble::tbl_df] when `geometry = FALSE`, or an
-#' [`sf`][sf::st_sf] object when `geometry = TRUE`. GeoNames always returns
-#' an [`sf`][sf::st_sf] object. Failed requests return `NULL`.
 #'
 #' @details
 #' The service also supports identifier lookups for other datasets and
@@ -75,6 +49,32 @@
 #' - `gisco_id_api_biogeo_region()`: 2016.
 #' - `gisco_id_api_census_grid()`: 2021.
 #'
+#' @inheritParams gisco_get_countries verbose
+#' @param x,y A character string or numeric value with the coordinates to
+#'   identify, expressed in the CRS selected by `epsg`. For GeoNames, use
+#'   longitude and latitude in EPSG:4326.
+#' @param xmin,ymin,xmax,ymax A character string or numeric value with bounding
+#'   box coordinates in EPSG:4326 to find place names within the box. The
+#'   extent must not exceed five degrees in either dimension.
+#' @param nuts_id A character string with the NUTS ID code.
+#' @param epsg A character string or numeric value with the EPSG code for the
+#'   coordinate reference system of the input coordinates and returned
+#'   geometry. One of `4326`, `4258` or `3035`. This argument is sent as the
+#'   API's `proj` parameter.
+#' @param geometry A logical value indicating whether to return geometry. If
+#'   `TRUE`, an [`sf`][sf::st_sf] object is returned. If `FALSE`, a
+#'   [tibble][tibble::tbl_df] is returned.
+#' @param year A character string or numeric value with the dataset year.
+#'   See **Supported dataset years** for the values accepted by each endpoint.
+#' @param nuts_level A character string or numeric value with the NUTS level.
+#'   One of `0`, `1`, `2` or `3`. This argument is sent as the API's `level`
+#'   parameter. If `NULL`, the service uses level `3` for coordinate lookups.
+#'
+#' @return
+#' A [tibble][tibble::tbl_df] when `geometry = FALSE`, or an
+#' [`sf`][sf::st_sf] object when `geometry = TRUE`. GeoNames always returns
+#' an [`sf`][sf::st_sf] object. Failed requests return `NULL`.
+#'
 #' @source
 #' <https://gisco-services.ec.europa.eu/id/api-docs/>.
 #'
@@ -82,6 +82,7 @@
 #' [gisco_get_nuts()], [gisco_get_lau()], [gisco_get_countries()],
 #' [gisco_get_census()] and [gisco_address_api].
 #'
+#' @family api
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

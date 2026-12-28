@@ -9,7 +9,24 @@
 #' [gisco_get_unit_country()] to download individual country files.
 #'
 #' @aliases gisco_get
-#' @family admin
+#'
+#' @details
+#'
+#' # World regions
+#'
+#' Regions follow the UN geographic regions
+#' (see <https://unstats.un.org/unsd/methodology/m49/>).
+#' Under this scheme, Cyprus is assigned to Asia.
+#'
+#' # Copyright
+#'
+#' See the GISCO administrative unit copyright provisions:
+#' <https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>.
+#'
+#' # Note
+#'
+#' Check the download and usage provisions in [gisco_attributions()].
+#'
 #' @param year A character string or numeric value with the release year of the
 #'   file. One of
 #'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("countries",
@@ -60,22 +77,6 @@
 #'
 #' @return An [`sf`][sf::st_sf] object or `NULL` if the download fails.
 #'
-#' @details
-#'
-#' # World regions
-#'
-#' Regions follow the UN geographic regions
-#' (see <https://unstats.un.org/unsd/methodology/m49/>).
-#' Under this scheme, Cyprus is assigned to Asia.
-#'
-#' # Copyright
-#'
-#' See the GISCO administrative unit copyright provisions:
-#' <https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>.
-#'
-#' # Note
-#'
-#' Check the download and usage provisions in [gisco_attributions()].
 #' @source
 #' GISCO countries distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/countries/>.
@@ -90,6 +91,7 @@
 #'
 #' See [gisco_id_api_country()] to download via the GISCO ID service API.
 #'
+#' @family admin
 #' @encoding UTF-8
 #' @export
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)

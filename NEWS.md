@@ -1,7 +1,7 @@
 # giscoR (development version)
 
+- Country filters now work across datasets with inconsistent country codes (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE` column in the 2001 countries dataset (@charlescoverdale, #144).
 - `gisco_db` includes GISCO catalog metadata as of December 24, 2026, including the 2027 country and NUTS datasets.
-- Fix country filtering across datasets with inconsistent country codes (`EL`/`GR` and `UK`/`GB`), including support for the `CNTR_CODE` column in the 2001 countries dataset (@charlescoverdale, #144).
 - `gisco_get_unit_country()` now correctly retrieves the United Kingdom and Kosovo for the 2006 release (@charlescoverdale, #144).
 
 # giscoR 1.3.1
@@ -176,7 +176,7 @@ We recommend reviewing the updated documentation at
 
 - Review failing examples.
 - Update `?gisco_db`.
-- Use CRAN DOI.
+- Use **CRAN** DOI.
 - `gisco_get_education()` fixes API entry points.
 
 # giscoR 0.5.0
@@ -192,7 +192,7 @@ We recommend reviewing the updated documentation at
 # giscoR 0.4.2
 
 - Rebuild datasets.
-- Update documentation to avoid CRAN warnings (#81).
+- Update documentation to avoid **CRAN** warnings (#81).
 
 # giscoR 0.4.1
 
@@ -202,14 +202,14 @@ We recommend reviewing the updated documentation at
 
 # giscoR 0.4.0
 
-- Update CRAN examples.
+- Update **CRAN** examples.
 - Add **httr** dependency.
 - `gisco_get_nuts()` adds the `geo` column (#62).
 
 # giscoR 0.3.5
 
 - Improve error handling so functions return an informative message and `NULL`.
-- Review examples for CRAN issues.
+- Review examples for **CRAN** issues.
 - `gisco_detect_cache_dir()` is added.
 
 # giscoR 0.3.4
@@ -222,7 +222,7 @@ We recommend reviewing the updated documentation at
 
 # giscoR 0.3.2
 
-- Fix CRAN-requested HTML5 issues.
+- Fix **CRAN**-requested HTML5 issues.
 
 # giscoR 0.3.1
 
@@ -264,9 +264,9 @@ We recommend reviewing the updated documentation at
 
 # giscoR 0.2.1
 
-- Fix CRAN checks.
+- Fix **CRAN** checks.
 - Improve documentation.
-- Remove CRAN notes.
+- Remove **CRAN** notes.
 
 # giscoR 0.2.0
 

@@ -8,14 +8,6 @@
 #' and license
 #' policy](https://ec.europa.eu/eurostat/web/main/help/copyright-notice).
 #'
-#' @family attribution
-#' @param lang A character string with the language (two-letter ISO code). See
-#'   [countrycode::codelist] and **Details**.
-#' @param copyright A logical value indicating whether to display the
-#'   copyright notice on the console.
-#'
-#' @return A string with the attribution to be used.
-#'
 #' @details
 #' Supported languages are:
 #' - `"en"`: English.
@@ -76,6 +68,14 @@
 #' If you intend to use the data commercially, please contact EuroGeographics
 #' for information about their license agreements.
 #'
+#' @param lang A character string with the language (two-letter ISO code). See
+#'   [countrycode::codelist] and **Details**.
+#' @param copyright A logical value indicating whether to display the
+#'   copyright notice on the console.
+#'
+#' @return A string with the attribution to be used.
+#'
+#' @family attribution
 #' @encoding UTF-8
 #' @export
 #' @examples

@@ -8,10 +8,6 @@
 #' nursing and other health services to inpatients and the specialized
 #' accommodation services required by inpatients.
 #'
-#' @family services
-#' @inheritParams gisco_get_education
-#'
-#' @inherit gisco_get_education return
 #' @details
 #' Files are distributed in [EPSG:4326](https://epsg.io/4326).
 #'
@@ -21,6 +17,12 @@
 #' @inheritSection gisco_get_education Copyright
 #' @inheritSection gisco_get_education Data quality
 #' @inherit gisco_get_education source
+#'
+#' @inheritParams gisco_get_education
+#'
+#' @inherit gisco_get_education return
+#'
+#' @family services
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

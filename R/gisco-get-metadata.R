@@ -3,7 +3,6 @@
 #' @description
 #' Get a table with names and IDs of administrative and statistical units.
 #'
-#' @family database
 #' @inheritParams gisco_get_countries verbose
 #'
 #' @param id A character string with the unit type to download. Accepted values
@@ -21,6 +20,7 @@
 #' [gisco_bulk_download()] for bulk downloads and
 #' [`gisco_get_unit`][gisco_get_unit] for single-unit downloads.
 #'
+#' @family database
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

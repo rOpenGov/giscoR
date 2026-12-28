@@ -4,7 +4,15 @@
 #' Download global coastal lines.
 #'
 #' @rdname gisco_get_coastal_lines
-#' @family stats
+#'
+#' @details
+#' # Copyright
+#'
+#' See the GISCO statistical unit copyright provisions:
+#' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
+#'
+#' @inheritSection gisco_get_countries Note
+#'
 #' @inheritParams gisco_get_countries
 #' @param year A character string or numeric value with the release year of the
 #'   file.
@@ -16,13 +24,7 @@
 #'   "ext",TRUE)}.
 #'
 #' @inherit gisco_get_countries return
-#' @details
-#' # Copyright
 #'
-#' See the GISCO statistical unit copyright provisions:
-#' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
-#'
-#' @inheritSection gisco_get_countries Note
 #' @source
 #' GISCO coastal lines distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/coas/>.
@@ -32,6 +34,7 @@
 #'
 #' See [gisco_bulk_download()] to perform a bulk download of datasets.
 #'
+#' @family stats
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

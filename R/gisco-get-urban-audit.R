@@ -9,30 +9,6 @@
 #' Downloads data from the aggregated GISCO Urban Audit file. To download
 #' single-unit Urban Audit files, use [gisco_get_unit_urban_audit()].
 #'
-#' @family stats
-#' @inheritParams gisco_get_countries
-#' @param year A character string or numeric value with the release year of the
-#'   file. One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("urban_audit",
-#'   "year",TRUE)}.
-#'
-#' @param spatialtype A character string with the type of geometry to return.
-#'   Available values are:
-#' - `"RG"`: Regions - `MULTIPOLYGON/POLYGON` object.
-#' - `"LB"`: Labels - `POINT` object.
-#'
-#' @param level A character string specifying the Urban Audit level. Use
-#'   `"all"` (the default) for the full dataset. Other values depend on the
-#'   release year.
-#' - 2001 and 2004: `"CITY"`, `"KERN"` or `"LUZ"`.
-#' - 2014, 2018 and 2020: `"CITIES"`, `"FUA"` or `"GREATER_CITIES"`.
-#' - 2021 and 2024: `"CITIES"` or `"FUA"`.
-#' @param ext A character string with the extension of the file (default
-#'   `"gpkg"`). One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("urban_audit",
-#'   "ext",TRUE)}.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' For more information, see:
 #' ```{r, echo=FALSE, results='asis'}
@@ -61,6 +37,31 @@
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
 #'
 #' @inheritSection gisco_get_countries Note
+#'
+#' @inheritParams gisco_get_countries
+#' @param year A character string or numeric value with the release year of the
+#'   file. One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("urban_audit",
+#'   "year",TRUE)}.
+#'
+#' @param spatialtype A character string with the type of geometry to return.
+#'   Available values are:
+#' - `"RG"`: Regions - `MULTIPOLYGON/POLYGON` object.
+#' - `"LB"`: Labels - `POINT` object.
+#'
+#' @param level A character string specifying the Urban Audit level. Use
+#'   `"all"` (the default) for the full dataset. Other values depend on the
+#'   release year.
+#' - 2001 and 2004: `"CITY"`, `"KERN"` or `"LUZ"`.
+#' - 2014, 2018 and 2020: `"CITIES"`, `"FUA"` or `"GREATER_CITIES"`.
+#' - 2021 and 2024: `"CITIES"` or `"FUA"`.
+#' @param ext A character string with the extension of the file (default
+#'   `"gpkg"`). One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("urban_audit",
+#'   "ext",TRUE)}.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' GISCO Urban Audit distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/urau/>.
@@ -69,6 +70,7 @@
 #'
 #' See [gisco_get_unit_urban_audit()] to download single-unit files.
 #'
+#' @family stats
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

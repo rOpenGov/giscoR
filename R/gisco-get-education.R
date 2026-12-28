@@ -5,12 +5,6 @@
 #' education services. Additional information on these services is included
 #' when available. See **Details**.
 #'
-#' @family services
-#' @inheritParams gisco_get_countries
-#' @param year The release year as a character string or numeric value. Choose
-#'   2023 or 2020.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' Files are distributed in [EPSG:4326](https://epsg.io/4326).
 #'
@@ -29,9 +23,16 @@
 #' inconsistencies, inaccuracies and gaps due to the heterogeneity of the
 #' national input data.
 #'
+#' @inheritParams gisco_get_countries
+#' @param year The release year as a character string or numeric value. Choose
+#'   2023 or 2020.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/basic-services>.
 #'
+#' @family services
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

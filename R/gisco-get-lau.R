@@ -6,25 +6,6 @@
 #' European Statistical System. See [gisco_get_communes()] for the separate
 #' commune dataset.
 #'
-#' @family stats
-#'
-#' @inheritParams gisco_get_countries
-#' @param year A character string or numeric value with the release year of the
-#'   file. One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("lau",
-#'   "year",TRUE)}.
-#' @param cache `r lifecycle::badge('deprecated')`. This function always
-#'   caches the source file because of its size. See **Caching strategies** in
-#'   [gisco_set_cache_dir()].
-#' @param gisco_id An optional character vector of LAU identifiers from the
-#'   `GISCO_ID` column. If you also supply `country`, the result includes
-#'   rows matching either filter.
-#' @param ext A character string with the extension of the file (default
-#'   `"gpkg"`). One of
-#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("lau",
-#'   "ext",TRUE)}.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' The Nomenclature of Territorial Units for Statistics (NUTS) and the LAU
 #' nomenclature are hierarchical classifications of statistical regions that
@@ -49,6 +30,25 @@
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units>.
 #'
 #' @inheritSection gisco_get_countries Note
+#'
+#' @inheritParams gisco_get_countries
+#' @param year A character string or numeric value with the release year of the
+#'   file. One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("lau",
+#'   "year",TRUE)}.
+#' @param cache `r lifecycle::badge('deprecated')`. This function always
+#'   caches the source file because of its size. See **Caching strategies** in
+#'   [gisco_set_cache_dir()].
+#' @param gisco_id An optional character vector of LAU identifiers from the
+#'   `GISCO_ID` column. If you also supply `country`, the result includes
+#'   rows matching either filter.
+#' @param ext A character string with the extension of the file (default
+#'   `"gpkg"`). One of
+#'   \Sexpr[stage=render,results=rd]{giscoR:::db_values("lau",
+#'   "ext",TRUE)}.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' GISCO Local Administrative Units distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/lau/>.
@@ -59,6 +59,7 @@
 #'
 #' See [gisco_id_api_lau()] to download via the GISCO ID service API.
 #'
+#' @family stats
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

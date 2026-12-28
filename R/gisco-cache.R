@@ -7,20 +7,6 @@
 #'
 #' @rdname gisco_set_cache_dir
 #'
-#' @family cache_utils
-#' @inheritParams gisco_get_countries verbose
-#' @param cache_dir A path to a cache directory. If `NULL`, the function
-#'   stores cached files in a temporary directory (see [base::tempdir()]).
-#' @param install If `TRUE`, install the cache path on your local machine for
-#'   use in future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`,
-#'   the function uses a temporary directory and sets `install` to `FALSE`.
-#' @param overwrite If `TRUE`, overwrite an existing
-#'   `GISCO_CACHE_DIR` that you already have on your local machine.
-#'
-#' @return
-#' `gisco_set_cache_dir()` invisibly returns a character string with the path
-#' to your `cache_dir`, but it is mainly called for its side effect.
-#'
 #' @details
 #' By default, when no `cache_dir` is set, the package uses a folder
 #' inside [base::tempdir()] (so files are temporary and are removed when the
@@ -52,6 +38,19 @@
 #' cache subdirectory for the dataset. Download the file manually and save it
 #' in that subdirectory under its original name.
 #'
+#' @inheritParams gisco_get_countries verbose
+#' @param cache_dir A path to a cache directory. If `NULL`, the function
+#'   stores cached files in a temporary directory (see [base::tempdir()]).
+#' @param install If `TRUE`, install the cache path on your local machine for
+#'   use in future sessions. Defaults to `FALSE`. If `cache_dir` is `NULL`,
+#'   the function uses a temporary directory and sets `install` to `FALSE`.
+#' @param overwrite If `TRUE`, overwrite an existing
+#'   `GISCO_CACHE_DIR` that you already have on your local machine.
+#'
+#' @return
+#' `gisco_set_cache_dir()` invisibly returns a character string with the path
+#' to your `cache_dir`, but it is mainly called for its side effect.
+#'
 #' @note
 #'
 #' In \CRANpkg{giscoR} >= 1.0.0 the location of the configuration file has
@@ -62,6 +61,8 @@
 #' migration.
 #'
 #' @seealso [tools::R_user_dir()]
+#'
+#' @family cache_utils
 #' @encoding UTF-8
 #' @export
 #' @examples
@@ -180,7 +181,11 @@ gisco_detect_cache_dir <- function() {
 #' Set `config = TRUE` to delete the saved cache configuration as well.
 #'
 #' @rdname gisco_clear_cache
-#' @family cache_utils
+#'
+#' @details
+#' Every call sets `GISCO_CACHE_DIR` to an empty string for the current
+#' session, regardless of `config` and `cached_data`.
+#'
 #' @inheritParams gisco_set_cache_dir verbose
 #'
 #' @param config If `TRUE`, delete the configuration folder of
@@ -188,12 +193,9 @@ gisco_detect_cache_dir <- function() {
 #' @param cached_data If `TRUE`, delete your `cache_dir` and all its contents.
 #' @return Invisible. Called for its side effects.
 #'
-#' @details
-#' Every call sets `GISCO_CACHE_DIR` to an empty string for the current
-#' session, regardless of `config` and `cached_data`.
-#'
 #' @seealso [tools::R_user_dir()]
 #'
+#' @family cache_utils
 #' @encoding UTF-8
 #' @export
 #' @examples

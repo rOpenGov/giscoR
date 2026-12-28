@@ -4,11 +4,11 @@
 #' Check if \R has access to resources at
 #' <https://gisco-services.ec.europa.eu/distribution/v2/>.
 #'
-#' @keywords internal
 #' @return `TRUE` if the request succeeds or `FALSE` if it fails or is skipped.
 #'   By default, noninteractive sessions skip the check. Set `NOT_CRAN` to
 #'   `"true"` to enable it in these sessions.
 #'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

@@ -8,7 +8,6 @@
 #' - [gisco_get_metadata()] for `mode = "df"`.
 #' - [Single-unit download functions][gisco_get_unit] for `mode = "sf"`.
 #'
-#' @keywords internal
 #' @inheritParams gisco_get_unit
 #' @param id_giscoR A character string giving the dataset type. Choose
 #'   `"nuts"`, `"countries"` or `"urban_audit"`.
@@ -27,6 +26,7 @@
 #' @seealso
 #' [gisco_get_metadata()] and [single-unit download functions][gisco_get_unit].
 #'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

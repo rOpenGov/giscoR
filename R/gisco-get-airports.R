@@ -5,12 +5,6 @@
 #' identified using International Civil Aviation Organization (ICAO) airport
 #' codes.
 #'
-#' @family transport
-#' @inheritParams gisco_get_countries
-#' @param year The release year as a character string or numeric value. Choose
-#'   2024, 2013 or 2006.
-#'
-#' @inherit gisco_get_countries return
 #' @details
 #' The returned object is transformed to [EPSG:4326](https://epsg.io/4326).
 #'
@@ -19,9 +13,16 @@
 #' See the Eurostat general copyright and license provisions:
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata>.
 #'
+#' @inheritParams gisco_get_countries
+#' @param year The release year as a character string or numeric value. Choose
+#'   2024, 2013 or 2006.
+#'
+#' @inherit gisco_get_countries return
+#'
 #' @source
 #' <https://ec.europa.eu/eurostat/web/gisco/geodata/transport-networks>.
 #'
+#' @family transport
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()

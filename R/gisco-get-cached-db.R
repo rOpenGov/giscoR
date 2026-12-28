@@ -2,12 +2,6 @@
 #'
 #' Read or update the cached index of files in the GISCO geodata distribution.
 #'
-#' @family database
-#' @param update_cache A logical value. If `TRUE`, rebuild the cached database
-#'   with the most recent information from the GISCO geodata distribution.
-#'
-#' @return A [tibble][tibble::tbl_df] or `NULL` if a refresh fails.
-#'
 #' @details
 #' By default, the database is cached in a temporary directory. To reuse it
 #' across \R sessions, call [gisco_set_cache_dir()] with an explicit path and
@@ -21,6 +15,13 @@
 #' if they cannot retrieve it and no cached copy is available.
 #'
 #' @inherit gisco_get_metadata source
+#'
+#' @param update_cache A logical value. If `TRUE`, rebuild the cached database
+#'   with the most recent information from the GISCO geodata distribution.
+#'
+#' @return A [tibble][tibble::tbl_df] or `NULL` if a refresh fails.
+#'
+#' @family database
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access() && requireNamespace("dplyr", quietly = TRUE)

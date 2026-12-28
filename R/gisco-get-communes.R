@@ -5,7 +5,27 @@
 #' level. Communes may correspond to municipalities represented in the
 #' separate Local Administrative Units dataset. See [gisco_get_lau()].
 #'
-#' @family admin
+#' @details
+#' The Nomenclature of Territorial Units for Statistics (NUTS) and the LAU
+#' nomenclature are hierarchical classifications of statistical regions that
+#' together subdivide the EU economic territory into statistical regions and
+#' local units, moving from larger to smaller territorial units: NUTS 1, 2 and
+#' 3 and LAU.
+#'
+#' The dataset is based on EuroBoundaryMap from
+#' [EuroGeographics](https://eurogeographics.org/). Geographic coverage includes
+#' the EU-28, EFTA countries and candidate countries. The dataset scale is
+#' 1:100,000.
+#'
+#' The LAU classification is not covered by any legislative act.
+#'
+#' # Copyright
+#'
+#' See the GISCO administrative unit copyright provisions:
+#' <https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>.
+#'
+#' @inheritSection gisco_get_countries Note
+#'
 #' @inheritParams gisco_get_countries
 #' @param year A character string or numeric value with the release year of the
 #'   file. One of
@@ -29,26 +49,7 @@
 #'   "ext",TRUE)}.
 #'
 #' @inherit gisco_get_countries return
-#' @details
-#' The Nomenclature of Territorial Units for Statistics (NUTS) and the LAU
-#' nomenclature are hierarchical classifications of statistical regions that
-#' together subdivide the EU economic territory into statistical regions and
-#' local units, moving from larger to smaller territorial units: NUTS 1, 2 and
-#' 3 and LAU.
 #'
-#' The dataset is based on EuroBoundaryMap from
-#' [EuroGeographics](https://eurogeographics.org/). Geographic coverage includes
-#' the EU-28, EFTA countries and candidate countries. The dataset scale is
-#' 1:100,000.
-#'
-#' The LAU classification is not covered by any legislative act.
-#'
-#' # Copyright
-#'
-#' See the GISCO administrative unit copyright provisions:
-#' <https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>.
-#'
-#' @inheritSection gisco_get_countries Note
 #' @source
 #' GISCO communes distribution API:
 #' <https://gisco-services.ec.europa.eu/distribution/v2/communes/>.
@@ -57,6 +58,7 @@
 #'
 #' See [gisco_bulk_download()] to perform a bulk download of datasets.
 #'
+#' @family admin
 #' @encoding UTF-8
 #' @export
 #' @examplesIf gisco_check_access()
