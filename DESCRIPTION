@@ -57,5 +57,5 @@ Encoding: UTF-8
 LazyData: true
 X-schema.org-applicationCategory: cartography
 X-schema.org-isPartOf: https://ropengov.org/
-X-schema.org-keywords: api, cran, eurostat, gisco, maps, r, r-package, ropengov,
-    rstats, spatial
+X-schema.org-keywords: api, cran, eurostat, gisco, maps, r, r-package,
+    ropengov, rstats, spatial
